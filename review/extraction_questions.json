@@ -1,0 +1,11 @@
+{
+  "The study question in one sentence (free text)": "q",
+  "Design: model, validation scheme, null or control (free text)": "dz",
+  "Data: sample size, cohorts, outcome, connectome(s) used (free text)": "da",
+  "Main numerical results, each with page, table or figure (free text, NR if not reported)": "r",
+  "Position toward the LNM critique: C critique, D defence, I intermediate, M new method, with a one-line justification (free text)": "p",
+  "For each claim (a) degree/PC1, (b) false positives in controlled designs, (c) specificity across symptoms, (d) connectome choice, (e) lTC equivalence, (f) prediction of outcomes, (g) corrections: direction c, d, m, n or not addressed, each with a supporting quote (free text)": "cl",
+  "Does the study control for connectome degree or PC1, or use a random or size-matched lesion null? (Y/N, with quote)": "ctrl",
+  "Does the study discuss the 2026 LNM critique (van den Heuvel, degree, PC1)? (Y/N, with quote)": "debate",
+  "Does the sample overlap with another included study (e.g. Meta VCI Map, Petersen February 2026)? (Y/N, with quote)": "overlap"
+}

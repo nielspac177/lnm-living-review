@@ -1,9 +1,8 @@
 # Image credits
 
-`img/brain-hero.jpg` was rendered for this site with the General Neuroimage Viewer (GNV). The scene is saved in `brain-hero.gnv.json` and can be re-rendered.
+`img/brain/b00.webp` to `b11.webp` are 12 views of one scene, 30° apart around the vertical axis. The page shows them as a fixed background that turns as you scroll. They were rendered for this site with the General Neuroimage Viewer (GNV); the scene is saved in `brain-bg.gnv.json`.
 
-- **Cortex:** fs_LR 32k pial surface (Human Connectome Project), with cerebellum and brainstem.
-- **Subcortex:** Melbourne Subcortex Atlas, scale 1 (Tian et al., 2020).
-- **Lead:** Medtronic 3389 electrode model as distributed with Lead-DBS, placed in the left thalamus for illustration.
+- **Cortex:** fs_LR 32k inflated surface (Human Connectome Project).
+- **Map:** a z-scored degree map of a normative resting-state connectome, positive values only, sampled at the surface. The map file itself is not distributed here.
 
-The image is illustrative. It does not show a result from any included study. Source surfaces, atlases and lead models keep their own licences; the render itself is released under CC BY 4.0.
+The image is illustrative. It shows the kind of connectome-degree pattern that the critique says average LNM maps inherit; it is not a result from any included study. Source surfaces keep their own licences; the renders are released under CC BY 4.0.

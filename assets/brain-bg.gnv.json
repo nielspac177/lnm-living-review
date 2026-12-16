@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "background": "#ffffff",
+  "center": [
+    0.0,
+    -17.0,
+    5.0
+  ],
+  "distance": 460.0,
+  "camera": {
+    "azimuth": -60.0,
+    "elevation": 15.0,
+    "zoom": 1.15
+  },
+  "lighting": {
+    "rig": "studio",
+    "key_azimuth": 35.0,
+    "key_elevation": 35.0,
+    "key_intensity": 0.85,
+    "specular": 0.22,
+    "specular_power": 14.0,
+    "ambient": 0.3,
+    "diffuse": 0.78,
+    "occlusion": false
+  },
+  "parallel": true,
+  "pan": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "export_px": 4000,
+  "layers": [
+    {
+      "kind": "mesh",
+      "name": "Mesh",
+      "visible": true,
+      "mesh": "inflated",
+      "frame": 0,
+      "iso": 0.0,
+      "split": "auto",
+      "presmooth_vox": 1.2,
+      "color": "#dfe3ea",
+      "opacity": 1.0,
+      "faceted": null,
+      "edges": null,
+      "tessellate": 0.7,
+      "edge_color": "#ffffff",
+      "edge_width": 0.6,
+      "edge_opacity": 0.1,
+      "edge_paint": false,
+      "show_left": true,
+      "show_right": true,
+      "hidden_regions": [],
+      "section": [],
+      "section_cap": false,
+      "cull_near_hemisphere": false,
+      "overlays": [
+        {
+          "nifti": "degree_spatial_z.nii.gz",
+          "name": "",
+          "color": "#c15656",
+          "palette": "YlOrRd",
+          "sign": "positive",
+          "absolute": false,
+          "threshold": 0.05,
+          "max_value": null,
+          "symmetric": null,
+          "clim": [
+            0.05,
+            3.0
+          ],
+          "hide_below_min": true,
+          "bar": false,
+          "fill_gaps": 0,
+          "extend_mm": 0.0,
+          "frame": 0,
+          "xray_mm": 0.0,
+          "fade": 0.03,
+          "smooth_mm": 4.0,
+          "opacity": 0.95,
+          "mode": "vertex",
+          "stat": "max",
+          "min_value": null,
+          "keep_top": null,
+          "step": 1.0,
+          "draw": "fill",
+          "outline": true,
+          "outline_color": "#b45309",
+          "outline_opacity": 0.35,
+          "outline_width": 0.8,
+          "outline_smooth": 1.0,
+          "id": "a34762a0"
+        }
+      ],
+      "region_colors": null,
+      "id": "b9c45dec"
+    }
+  ]
+}

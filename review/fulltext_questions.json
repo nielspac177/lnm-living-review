@@ -1,0 +1,7 @@
+{
+  "Does the study compute lesion network maps or lesion connectivity from a normative (population) functional or structural connectome? (Y/N)": 1,
+  "Does the study test the validity, specificity or predictive value of LNM, for example against other predictors, a null model, control lesions or other symptoms? (Y/N)": 1,
+  "Is the work a review without new data, or a press article? (Y/N)": 0,
+  "Is it only an application of LNM to one symptom, with no methodological test of LNM itself? (Y/N)": 0,
+  "Was it published or posted in 2015 or later? (Y/N)": 1
+}
