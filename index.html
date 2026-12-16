@@ -231,23 +231,23 @@ footer .w{display:grid;gap:.6rem}
 </div>
 <div class="card">
 <h3><span>(b)</span> Controlled designs show no systematic false positives</h3>
-<p>This is the question the <i>Brain</i> article answers. Wawrzyniak and colleagues use 4 cohorts with cases and controls from the same population (n = 49, 101, 200 and 47) and at least 4 million permutations. Bias maps barely agree across cohorts (mean R² 5.9%), the first 10 connectome PCs do not explain them systematically, and findings are not concentrated in high-bias areas. In the preprint, with 3 cohorts, R² between bias maps was 0.4-0.8%. One caveat the abstract does not show: in two cohorts the 10 PCs explained 32% and 37% of the bias map, and the connectomes were small (NKI with n = 50 and 65, HCP with n = 98), not GSP1000. Siddiqi (0 false positives at t > 10; 4.6% at t = 3), Petersen (label permutation gives distinct networks) and Cui (no region survives with mixed or synthetic lesions) point the same way. On the other side, van den Heuvel reports that 70 of 78 maps do not beat a random-lesion null, but that null does not use same-cohort controls.</p>
+<p>This is the question the <i>Brain</i> article answers. Wawrzyniak and colleagues use 4 cohorts with cases and controls from the same population (n = 49, 101, 200 and 47) and at least 4 million permutations. Bias maps barely agree across cohorts (mean R² 5.9%), the first 10 connectome PCs do not explain them systematically, and findings are not concentrated in high-bias areas. In the preprint, with 3 cohorts, R² between bias maps was 0.4-0.8%. The abstract leaves out one caveat. In two cohorts the 10 PCs explained 32% and 37% of the bias map, and the connectomes were small (NKI with n = 50 and 65, HCP with n = 98), not GSP1000. Siddiqi (0 false positives at t > 10; 4.6% at t = 3), Petersen (label permutation gives distinct networks) and Cui (no region survives with mixed or synthetic lesions) point the same way. On the other side, van den Heuvel reports that 70 of 78 maps do not beat a random-lesion null, but that null does not use same-cohort controls.</p>
 <p><b>Moderate certainty</b> in favour of the defence, only for within-study inference with same-cohort controls.</p>
 </div>
 <div class="card">
 <h3><span>(c)</span> Specificity exists, but it is modest and design-dependent</h3>
-<p>For: median similarity is r = 0.44 between maps of the same symptom and r = 0.09 between different symptoms (Siddiqi, 1090 lesions). A k-NN classifier separates 3 of 4 disorders, though with accuracy of 0.58-0.61; schizophrenia stays at 0.51, p = 0.41 (Edelman, January). Separating general cognition g reduces the correlation between maps of different domains (Sozer, p = 0.003 for fLNM). Against: maps built with random-lesion nulls still correlate |r| ≈ 0.41-0.43 between unrelated conditions (van den Heuvel, September). rLNM leaves the repetition in place across 67 disorders (Libedinsky). And matching for lesion size removes the classification of aphasia (p from &lt;0.001 to 0.06) and OCD (from 0.005 to 0.42) (Edelman, October). Much of the disagreement is about which metric counts: global similarity between maps or significant local differences.</p>
+<p>On the side of specificity, median similarity is r = 0.44 between maps of the same symptom and r = 0.09 between different symptoms (Siddiqi, 1090 lesions). A k-NN classifier separates 3 of 4 disorders, though with accuracy of 0.58-0.61; schizophrenia stays at 0.51, p = 0.41 (Edelman, January). Separating general cognition g reduces the correlation between maps of different domains (Sozer, p = 0.003 for fLNM). On the other side, maps built with random-lesion nulls still correlate |r| ≈ 0.41-0.43 between unrelated conditions (van den Heuvel, September). rLNM leaves the repetition in place across 67 disorders (Libedinsky). And matching for lesion size removes the classification of aphasia (p from &lt;0.001 to 0.06) and OCD (from 0.005 to 0.42) (Edelman, October). Much of the disagreement is about which metric counts: global similarity between maps or significant local differences.</p>
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
 <h3><span>(d)</span> Swapping connectomes changes the maps little; matched connectomes are untested</h3>
-<p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85-0.99 unthresholded and r = 0.74-0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66-0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. Note: if all connectomes share a similar PC1, stability across them is exactly what the critique predicts.</p>
+<p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85-0.99 unthresholded and r = 0.74-0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66-0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. If all connectomes share a similar PC1, though, stability across them is exactly what the critique predicts.</p>
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
 <h3><span>(e)</span> ℓᵀC reproduces unthresholded maps; the full inference is untested</h3>
 <p>Van den Heuvel validates their compression of the pipeline: against full Lead-DBS it gives r = 0.96 in 100 patient lesions and 100 synthetic ones, and replaces the t-statistic with the mean because variance across connections is homogeneous (r = 0.99). Zaugg finds r = 0.99 between parcels and voxels. Siddiqi objects that a 1000-parcel atlas was used instead of about 300,000 voxels, with retraced ROIs and average maps without the sensitivity, specificity and conjunction tests. Yeldesbay adds that the matrix formulation cannot threshold seed maps. No one has systematically compared the two forms at the level of thresholded maps with specificity contrasts.</p>
-<p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. A technical note follows below.</p>
+<p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. The technical note below explains why.</p>
 </div>
 <div class="card">
 <h3><span>(f)</span> Clinical prediction is weak and often nonspecific</h3>
@@ -256,7 +256,7 @@ footer .w{display:grid;gap:.6rem}
 </div>
 <div class="card">
 <h3><span>(g)</span> Many corrections proposed, none validated against an independent ground truth</h3>
-<p>The proposals are: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1-3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
+<p>Ten corrections have been proposed: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1-3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
 <p><b>Very low certainty</b> about which correction is right.</p>
 </div>
 <div class="card">
@@ -271,7 +271,7 @@ footer .w{display:grid;gap:.6rem}
 <h2>What the evidence says in December 2026, and what remains to be tested</h2>
 <div class="two">
 <div>
-<h3>What it says</h3>
+<h3>What the evidence says</h3>
 <ol>
 <li><b>The mathematical observation is correct, and nobody disputes it now.</b> Averaging rows of a low-dimensional connectome converges to degree when lesions are many, large or scattered. Siddiqi and colleagues accept it, and Zaugg and Edelman quantify it.</li>
 <li><b>The strong version of the critique, that LNM cannot identify networks, is not supported in controlled designs.</b> The peer-reviewed <i>Brain</i> article and the analyses by Siddiqi and Petersen show that permutation inference with same-cohort controls does not produce connectome-driven false positives. Meng's corrections also weaken van den Heuvel's similarity estimate.</li>
@@ -355,7 +355,7 @@ footer .w{display:grid;gap:.6rem}
 (async()=>{
 const P={C:'Critique',D:'Defence',I:'Intermediate',M:'New method'};
 const T={art:'Article',pre:'Preprint',car:'Letter/comment'};
-const [S,CL]=await Promise.all(['data/studies.json','data/claims.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.json()})));
+const [S,CL]=await Promise.all(['data/studies.json','data/claims.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.json()})));
 const A={},AQ={},G={};CL.forEach(c=>{A[c.id]=c.label;AQ[c.id]=c.question;G[c.id]=[c.certainty_score,c.certainty,c.verdict]});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cls=s=>s.cl.split(',').map(x=>x.split(':'));

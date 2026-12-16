@@ -5,7 +5,7 @@
     "question": "Do LNM maps reflect connectome degree or PC1?",
     "certainty_score": 4,
     "certainty": "High",
-    "verdict": "Yes, in sensitivity or average maps; less in controlled contrasts."
+    "verdict": "Yes for sensitivity and average maps; less so in controlled contrasts."
   },
   {
     "id": "b",
@@ -13,7 +13,7 @@
     "question": "Does that bias produce false positives in controlled designs with permutation?",
     "certainty_score": 3,
     "certainty": "Moderate",
-    "verdict": "No systematic false positives with same-cohort controls and permutation."
+    "verdict": "No systematic false positives when controls come from the same cohort and labels are permuted."
   },
   {
     "id": "c",
@@ -21,7 +21,7 @@
     "question": "Is there specificity across symptoms and across disorders?",
     "certainty_score": 2,
     "certainty": "Low",
-    "verdict": "There is specificity, but it is modest and depends on lesion size, g and the metric."
+    "verdict": "Specificity exists but is modest, and it depends on lesion size, g and the metric used."
   },
   {
     "id": "d",
@@ -29,7 +29,7 @@
     "question": "Does the choice of connectome (GSP1000, HCP, age) change the results?",
     "certainty_score": 2,
     "certainty": "Low",
-    "verdict": "Results hold across connectomes, but that does not prove validity, and matched connectomes are missing."
+    "verdict": "Results hold across connectomes. That does not prove validity, and no study has used a matched connectome."
   },
   {
     "id": "e",
@@ -37,7 +37,7 @@
     "question": "Is the ℓᵀC representation of van den Heuvel equivalent to the canonical pipeline?",
     "certainty_score": 3,
     "certainty": "Moderate",
-    "verdict": "Equivalent for unthresholded maps (r = 0.96); not shown for full inference."
+    "verdict": "The two agree for unthresholded maps (r = 0.96); nobody has tested the full inference."
   },
   {
     "id": "f",
@@ -45,7 +45,7 @@
     "question": "Do the maps predict outcomes or response to stimulation specifically?",
     "certainty_score": 2,
     "certainty": "Low",
-    "verdict": "Weak and sometimes nonspecific; improves after controlling for PC1."
+    "verdict": "Prediction is weak and sometimes nonspecific, and it improves after controlling for PC1."
   },
   {
     "id": "g",
@@ -53,6 +53,6 @@
     "question": "Which corrections are proposed, and do they work?",
     "certainty_score": 1,
     "certainty": "Very low",
-    "verdict": "Many proposals; none validated against an independent ground truth."
+    "verdict": "Many corrections exist, and none has been validated against an independent ground truth."
   }
 ]
