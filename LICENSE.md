@@ -1,11 +1,11 @@
-# Licencias
+# Licences
 
-## Texto y datos
-`index.html` (su texto), `data/`, `protocol/` y `CHANGELOG.md` se publican bajo
+## Text, data and images
+The text of `index.html`, `data/`, `protocol/`, `assets/img/` and `CHANGELOG.md` are released under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-## Código
-`scripts/` y `.github/` se publican bajo la licencia MIT:
+## Code
+`scripts/`, `assets/css/`, `assets/js/` and `.github/` are released under the MIT licence:
 
 Copyright (c) 2026 Niels Pacheco-Barrios
 

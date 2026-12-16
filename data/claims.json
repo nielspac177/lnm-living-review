@@ -1,58 +1,58 @@
 [
   {
     "id": "a",
-    "label": "(a) Degree o PC1 del conectoma",
-    "question": "¿Los mapas de LNM reflejan el degree o la PC1 del conectoma?",
+    "label": "(a) Connectome degree or PC1",
+    "question": "Do LNM maps reflect connectome degree or PC1?",
     "certainty_score": 4,
-    "certainty": "Alta",
-    "verdict": "Sí, en los mapas de sensibilidad o promedio; menos en los contrastes controlados."
+    "certainty": "High",
+    "verdict": "Yes, in sensitivity or average maps; less in controlled contrasts."
   },
   {
     "id": "b",
-    "label": "(b) Falsos positivos en diseños controlados",
-    "question": "¿Ese sesgo produce falsos positivos en diseños controlados con permutaciones?",
+    "label": "(b) False positives in controlled designs",
+    "question": "Does that bias produce false positives in controlled designs with permutation?",
     "certainty_score": 3,
-    "certainty": "Moderada",
-    "verdict": "No hay falsos positivos sistemáticos con controles de la misma cohorte y permutación."
+    "certainty": "Moderate",
+    "verdict": "No systematic false positives with same-cohort controls and permutation."
   },
   {
     "id": "c",
-    "label": "(c) Especificidad entre síntomas y trastornos",
-    "question": "¿Hay especificidad entre síntomas y entre trastornos?",
+    "label": "(c) Specificity across symptoms and disorders",
+    "question": "Is there specificity across symptoms and across disorders?",
     "certainty_score": 2,
-    "certainty": "Baja",
-    "verdict": "Hay especificidad, pero modesta y dependiente del tamaño de lesión, de g y de la métrica."
+    "certainty": "Low",
+    "verdict": "There is specificity, but it is modest and depends on lesion size, g and the metric."
   },
   {
     "id": "d",
-    "label": "(d) Elección del conectoma",
-    "question": "¿La elección del conectoma (GSP1000, HCP, edad) cambia los resultados?",
+    "label": "(d) Choice of connectome",
+    "question": "Does the choice of connectome (GSP1000, HCP, age) change the results?",
     "certainty_score": 2,
-    "certainty": "Baja",
-    "verdict": "Los resultados se mantienen entre conectomas, pero eso no prueba validez y faltan conectomas emparejados."
+    "certainty": "Low",
+    "verdict": "Results hold across connectomes, but that does not prove validity, and matched connectomes are missing."
   },
   {
     "id": "e",
-    "label": "(e) ℓᵀC equivale al pipeline",
-    "question": "¿La representación ℓᵀC de van den Heuvel equivale al pipeline canónico?",
+    "label": "(e) ℓᵀC equals the pipeline",
+    "question": "Is the ℓᵀC representation of van den Heuvel equivalent to the canonical pipeline?",
     "certainty_score": 3,
-    "certainty": "Moderada",
-    "verdict": "Equivale en mapas sin umbral (r = 0.96); no se ha demostrado para la inferencia completa."
+    "certainty": "Moderate",
+    "verdict": "Equivalent for unthresholded maps (r = 0.96); not shown for full inference."
   },
   {
     "id": "f",
-    "label": "(f) Predicción de desenlaces y estimulación",
-    "question": "¿Los mapas predicen desenlaces o la respuesta a estimulación de forma específica?",
+    "label": "(f) Prediction of outcomes and stimulation",
+    "question": "Do the maps predict outcomes or response to stimulation specifically?",
     "certainty_score": 2,
-    "certainty": "Baja",
-    "verdict": "Débil y a veces inespecífica; mejora al controlar la PC1."
+    "certainty": "Low",
+    "verdict": "Weak and sometimes nonspecific; improves after controlling for PC1."
   },
   {
     "id": "g",
-    "label": "(g) Correcciones propuestas",
-    "question": "¿Qué correcciones se proponen y funcionan?",
+    "label": "(g) Proposed corrections",
+    "question": "Which corrections are proposed, and do they work?",
     "certainty_score": 1,
-    "certainty": "Muy baja",
-    "verdict": "Muchas propuestas y ninguna validada contra una verdad independiente."
+    "certainty": "Very low",
+    "verdict": "Many proposals; none validated against an independent ground truth."
   }
 ]

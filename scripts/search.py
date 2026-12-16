@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Búsqueda semanal de candidatos nuevos para la revisión viva.
+"""Weekly search for new candidates for the living review.
 
-Consulta PubMed (E-utilities) y Europe PMC (que indexa bioRxiv y medRxiv)
-desde la fecha de la última búsqueda registrada en data/searches.csv.
-Descarta los registros cuyo DOI ya está en data/studies.json o
-data/screening.csv y escribe una lista en Markdown para el cribado humano.
-Nunca incluye un estudio por su cuenta.
+Queries PubMed (E-utilities) and Europe PMC (which indexes bioRxiv and medRxiv)
+from the date of the last search logged in data/searches.csv.
+Drops records whose DOI is already in data/studies.json or
+data/screening.csv and writes a Markdown list for human screening.
+It never includes a study on its own.
 
-Uso:
-  python scripts/search.py --out candidatos.md          # solo busca
-  python scripts/search.py --out candidatos.md --log    # además registra la búsqueda
+Usage:
+  python scripts/search.py --out candidates.md          # search only
+  python scripts/search.py --out candidates.md --log    # also log the search
 """
 import argparse
 import csv
@@ -107,15 +107,15 @@ def known_records():
 
 def last_search_date():
     with open(ROOT / "data/searches.csv", newline="") as f:
-        dates = [row["hasta"] for row in csv.DictReader(f) if row["hasta"]]
+        dates = [row["to"] for row in csv.DictReader(f) if row["to"]]
     return dt.date.fromisoformat(max(dates)) if dates else dt.date(2026, 12, 15)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--since", type=dt.date.fromisoformat, help="por defecto, la última búsqueda registrada")
-    ap.add_argument("--out", default="candidatos.md")
-    ap.add_argument("--log", action="store_true", help="agrega las búsquedas a data/searches.csv")
+    ap.add_argument("--since", type=dt.date.fromisoformat, help="default: the last logged search")
+    ap.add_argument("--out", default="candidates.md")
+    ap.add_argument("--log", action="store_true", help="append the searches to data/searches.csv")
     a = ap.parse_args()
     since, until = a.since or last_search_date(), dt.date.today()
 
@@ -140,16 +140,16 @@ def main():
 
     out = pathlib.Path(a.out)
     if new:
-        lines = [f"Búsqueda automática del {since} al {until}. "
-                 f"{len(new)} candidatos nuevos; ninguno se incluyó todavía.", "",
-                 "Para cada uno: decide **incluido** o **excluido** (con motivo) en "
-                 "`data/screening.csv` mediante un PR.", ""]
+        lines = [f"Automatic search from {since} to {until}. "
+                 f"{len(new)} new candidates; none has been included yet.", "",
+                 "For each one, record **included** or **excluded** (with a reason) in "
+                 "`data/screening.csv` through a PR.", ""]
         for h in new:
             if DOI_RE.match(h["doi"]):
                 url = "https://doi.org/" + urllib.parse.quote(h["doi"], safe="/")
                 doi = f" · [{md(h['doi'])}]({url})"
             else:
-                doi = " · sin DOI válido"
+                doi = " · no valid DOI"
             lines.append(f"- [ ] **{md(h['title'])}** — {md(h['first_author'])} · {md(h['venue'])} · "
                          f"{md(h['date'])} · {md(h['source'])} `{h['id']}`{doi}")
         out.write_text("\n".join(lines) + "\n")
@@ -159,9 +159,9 @@ def main():
     if a.log:
         with open(ROOT / "data/searches.csv", "a", newline="") as f:
             csv.writer(f).writerows(log_rows)
-    print(f"{since} → {until}: " + ", ".join(f"{r[1]} {r[5]} resultados / {r[6]} nuevos" for r in log_rows))
+    print(f"{since} → {until}: " + ", ".join(f"{r[1]} {r[5]} results / {r[6]} new" for r in log_rows))
     for f in failed:
-        print("FALLÓ", f)
+        print("FAILED", f)
     sys.exit(1 if failed else 0)
 
 

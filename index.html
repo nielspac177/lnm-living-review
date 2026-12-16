@@ -1,324 +1,387 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Controversia LNM: revisión sistemática viva (versión 1)</title>
-<meta name="claude:search" content="Revisión sistemática viva, en español, sobre la controversia metodológica del lesion network mapping (LNM) entre 2015 y 2026. Incluye una línea de tiempo del debate, un mapa de evidencia por afirmación con grado de certeza, una tabla filtrable de 37 estudios con DOI, un diagrama PRISMA, una sección de opinión y un registro de cambios. Tiene el aspecto de un boletín científico sobrio, con tipografía serif y acentos de color por postura.">
+<title>The LNM controversy: a living systematic review (version 1)</title>
+<meta name="description" content="Living systematic review of the lesion network mapping methodological controversy: does LNM measure symptom networks or the shape of the connectome?">
+<meta name="theme-color" content="#070D1F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The LNM controversy: a living systematic review">
+<meta property="og:description" content="37 studies, 7 claims, certainty grades and a weekly automated search.">
+<meta property="og:image" content="https://nielspac177.github.io/lnm-living-review/assets/img/brain-hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070D1F'/%3E%3Cg stroke='%23FFB454' stroke-width='1.6'%3E%3Cpath d='M8 22 16 9l8 13H8Z' fill='none'/%3E%3C/g%3E%3Cg fill='%23FFB454'%3E%3Ccircle cx='16' cy='9' r='3'/%3E%3Ccircle cx='8' cy='22' r='2.4'/%3E%3Ccircle cx='24' cy='22' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5a6068,#9aa6a8);
---rule:light-dark(#d9dcdf,#26343a);--soft:light-dark(#f3f5f5,#14211f);--teal:light-dark(#0b5d63,#5fc3c9);
---crit:light-dark(#b23a1e,#f08a6c);--def:light-dark(#1f5fa8,#7fb0ee);--int:light-dark(#6b7078,#a9b0b8);--met:light-dark(#8a6400,#e0b54a);--on:light-dark(#ffffff,#0d1416)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.w{max-width:1240px;margin:0 auto}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .5em}
-h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:20px}
-p{max-width:70ch;margin:0 0 1em}
-a{color:var(--teal)}
-small,.note{color:var(--mute);font-size:14px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
-nav.scroll{display:flex;gap:18px;border-block:1px solid var(--rule);padding:10px max(5vw,16px);white-space:nowrap;font-size:15px;background:var(--bg)}
-nav.scroll a{flex:none;text-decoration:none;color:var(--ink);padding:8px 0}nav.scroll a:hover{color:var(--teal)}
-@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:start}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;border-top:1px solid var(--rule);padding-top:14px}
-.figs b{display:block;font-family:"Libre Caslon Text",serif;font-size:clamp(24px,3vw,34px);font-weight:400;line-height:1.1}
-.figs span{font-size:14px;color:var(--mute)}
-.lead{font-size:18px}
-.k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.c-C{background:var(--crit)}.c-D{background:var(--def)}.c-I{background:var(--int)}.c-M{background:var(--met)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin:8px 0 12px}
-.tl{display:grid;grid-template-columns:110px repeat(12,minmax(56px,1fr));gap:4px;min-width:820px;align-items:end}
-.tl .col,.tl .pre{display:flex;flex-direction:column-reverse;gap:4px;min-height:250px;grid-row:1}
-.tl .m{font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--ink);padding-top:4px;grid-row:2}
-.chip{display:block;border-radius:3px;padding:4px 6px;font-size:13px;line-height:1.2;color:var(--on);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip.C{background:var(--crit)}.chip.D{background:var(--def)}.chip.I{background:var(--int)}.chip.M{background:var(--met)}
-.chip:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
-.emap{display:grid;border-top:2px solid var(--ink)}
-.erow{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.3fr) 110px minmax(0,2.4fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
-@media(max-width:860px){.erow{grid-template-columns:minmax(0,1fr);gap:8px}}
-.erow h3{font-size:19px;margin:0 0 4px}
-.erow button{all:unset;cursor:pointer;color:var(--teal);font-size:14px;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline}
-.erow button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.bar{display:flex;height:18px;border-radius:3px;overflow:hidden;background:var(--soft)}
+:root{color-scheme:dark;--ink:#070D1F;--ink2:#0B1530;--ink3:#13214A;--amber:#FFB454;--paper:#F4F1EA;--mist:#C3CBE0;--dim:#8B95B0;--line:rgba(169,180,208,.18);
+--cC:#FF7A85;--cD:#6EA8FF;--cI:#A3ABC2;--cM:#FFB454;--body:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:18px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 1rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--amber);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--paper)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+::selection{background:var(--amber);color:var(--ink)}
+p{max-width:72ch;margin:0 0 1.1rem}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.3rem,4.8vw,4.3rem);line-height:1.06;letter-spacing:-.03em;font-weight:300}
+h2{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:1.2rem}
+h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em;font-weight:500}
+em{font-style:normal;font-weight:600;color:var(--amber)}
+code{font:.85em var(--mono);background:var(--ink3);padding:.1em .35em;border-radius:6px;word-break:break-word}
+.w{width:min(1280px,calc(100% - 3rem));margin-inline:auto}
+.eyebrow{font:500 .72rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mist);margin:0 0 1.2rem}
+.note{font-size:.86rem;color:var(--dim)}
+.skip{position:fixed;top:.6rem;left:1rem;z-index:99;background:var(--paper);color:var(--ink);padding:.6rem 1rem;border-radius:10px;transform:translateY(-160%)}
+.skip:focus{transform:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(7,13,31,.7);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:1.4rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--paper);text-decoration:none;font-weight:500;font-size:.92rem;letter-spacing:-.01em;flex-shrink:0}
+.brand small{display:block;font:400 .62rem/1.3 var(--mono);color:var(--mist);letter-spacing:.04em;text-transform:uppercase}
+.brand svg{color:var(--amber)}
+nav.sec{display:flex;gap:1.3rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav.sec a{color:var(--mist);text-decoration:none;font-size:.8rem;white-space:nowrap;padding-block:.6rem}
+nav.sec a:hover{color:var(--amber)}
+.live{display:inline-flex;align-items:center;gap:.45rem;font:500 .7rem var(--mono);color:var(--amber);border:1px solid rgba(255,180,84,.4);border-radius:99px;padding:.25rem .7rem;white-space:nowrap}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(255,180,84,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,180,84,0)}100%{box-shadow:0 0 0 0 rgba(255,180,84,0)}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:'';position:absolute;inset:0 -6vw 0 32%;background:url(assets/img/brain-hero.jpg) center 45%/cover no-repeat;opacity:.95}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 34%,rgba(7,13,31,.7) 48%,rgba(7,13,31,0) 66%),linear-gradient(0deg,var(--ink),transparent 22%)}
+.hero .w{position:relative;z-index:1;padding-block:clamp(3.5rem,9vh,7rem) 3rem}
+.hero .copy{max-width:760px}
+.lead{font-size:clamp(1.02rem,1.35vw,1.16rem);color:var(--mist);margin-top:1.4rem}
+.figs{display:flex;flex-wrap:wrap;gap:2.4rem;margin:2rem 0 1.6rem}
+.figs b{display:block;font:300 clamp(2rem,3.4vw,2.8rem)/1 var(--body);letter-spacing:-.03em;color:var(--paper)}
+.figs span{font:400 .72rem var(--mono);color:var(--mist);text-transform:uppercase;letter-spacing:.05em}
+.status{border:1px solid var(--line);background:rgba(11,21,48,.72);border-radius:var(--r);padding:1rem 1.2rem;max-width:760px;font-size:.9rem;color:var(--mist)}
+.status b{color:var(--paper)}
+.credit{position:absolute;right:1.5rem;bottom:1rem;z-index:1;font:400 .64rem var(--mono);color:var(--dim);max-width:340px;text-align:right}
+section{padding-block:clamp(3.5rem,8vh,6rem);border-bottom:1px solid var(--line)}
+section.alt{background:var(--ink2)}
+.intro{color:var(--mist);margin-bottom:2rem}
+.card{background:rgba(19,33,74,.35);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem}
+.legend{display:flex;flex-wrap:wrap;gap:1.1rem;font-size:.8rem;color:var(--mist);margin-bottom:1rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
+.k-C{background:var(--cC)}.k-D{background:var(--cD)}.k-I{background:var(--cI)}.k-M{background:var(--cM)}
+.k-new{background:transparent;border:1px dashed var(--paper)}
+.scroll{overflow-x:auto}
+.tl{display:grid;grid-template-columns:minmax(150px,1.6fr) repeat(12,minmax(76px,1fr));gap:4px;min-width:1080px;align-items:end}
+.tl .col,.tl .pre{display:flex;flex-direction:column-reverse;gap:4px;padding:4px;border-radius:10px;background:rgba(19,33,74,.35);min-height:200px;justify-content:flex-start}
+.tl .pre{flex-direction:row;flex-wrap:wrap;align-content:flex-end}
+.tl .m{font:400 .7rem var(--mono);color:var(--dim);text-align:center;padding-top:.3rem}
+.chip{display:block;font:500 .7rem/1.2 var(--body);padding:.35rem .45rem;border-radius:7px;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .2s var(--ease)}
+.chip:hover{transform:translateY(-2px);color:var(--ink)}
+.chip.C{background:var(--cC)}.chip.D{background:var(--cD)}.chip.I{background:var(--cI)}.chip.M{background:var(--cM)}
+.chip.new{outline:1.5px dashed var(--paper);outline-offset:1px}
+.toggle{display:inline-flex;align-items:center;gap:.6rem;font-size:.86rem;color:var(--mist);margin-bottom:1.2rem;cursor:pointer}
+.toggle input{accent-color:var(--amber);width:16px;height:16px}
+.emap{display:grid;gap:.8rem}
+.erow{display:grid;grid-template-columns:1.3fr 1.2fr .5fr 1.4fr;gap:1.4rem;align-items:center;padding:1.1rem 1.3rem;border:1px solid var(--line);border-radius:var(--r);background:rgba(19,33,74,.3)}
+.erow .q{color:var(--mist);font-size:.86rem;margin-top:.25rem}
+.erow button{margin-top:.6rem;background:none;border:0;color:var(--amber);font:inherit;font-size:.8rem;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--ink3)}
 .bar i{display:block;height:100%}
-.bar .bc{background:var(--crit)}.bar .bd{background:var(--def)}.bar .bm{background:var(--int)}.bar .bn{background:var(--met)}
-.barl{font-size:13px;color:var(--mute);margin-top:4px}
-.grade{font-weight:600;font-size:15px}
-.g4{color:var(--teal)}.g3{color:var(--def)}.g2{color:var(--met)}.g1{color:var(--crit)}
-.dots{letter-spacing:2px}
-.filters{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px;align-items:end}
-.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
-select,input{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}
-select:focus-visible,input:focus-visible,.btn:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
-.btn{font:15px Inter,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
-td{border-bottom:1px solid var(--rule);padding:10px 10px 10px 0;vertical-align:top}
-#tb td:first-child{min-width:220px}#tb td:nth-child(5){min-width:240px}
-td .t{font-family:"Libre Caslon Text",serif;font-size:15px}
-tr:target{background:light-dark(#e3f1f1,#17302f)}
-.pill{display:inline-block;border-radius:3px;padding:1px 6px;font-size:13px;color:var(--on);white-space:nowrap}
-.pill.C{background:var(--crit)}.pill.D{background:var(--def)}.pill.I{background:var(--int)}.pill.M{background:var(--met)}
-.ac{display:inline-block;border:1px solid var(--rule);border-radius:3px;padding:0 5px;font-size:13px;margin:0 3px 3px 0;white-space:nowrap}
-.ac.c{border-color:var(--crit);color:var(--crit)}.ac.d{border-color:var(--def);color:var(--def)}.ac.m{color:var(--mute)}.ac.n{border-color:var(--met);color:var(--met)}
-.flag{color:var(--crit);font-size:13px}
-#count{font-size:14px;color:var(--mute);margin-bottom:6px}
-.syn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
-@media(max-width:860px){.syn{grid-template-columns:minmax(0,1fr)}}
-.syn h3 span{color:var(--teal)}
-.op{background:var(--soft);border-top:4px solid var(--teal)}
-.oplabel{display:inline-block;background:var(--teal);color:var(--on);font-weight:600;padding:4px 10px;border-radius:3px;font-size:14px;margin-bottom:14px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-ol,ul{padding-left:1.2em;max-width:72ch}li{margin-bottom:.55em}
-.prisma{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 18px}
-.pb{border:1px solid var(--ink);padding:10px 12px;font-size:14px}
-.pb b{font-size:20px;font-family:"Libre Caslon Text",serif;font-weight:400;display:block}
-.pb.x{border-style:dashed;color:var(--mute)}
-.arrow{text-align:center;color:var(--mute);line-height:1}
-@media(max-width:600px){.prisma{grid-template-columns:minmax(0,1fr)}.arrow,.sp{display:none}}
-.log li{list-style:none;border-left:3px solid var(--teal);padding-left:12px}
-footer{border-top:1px solid var(--rule)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;min-width:0!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.bc{background:var(--cC)}.bd{background:var(--cD)}.bm{background:var(--cI)}.bn{background:var(--cM)}
+.barl{font:400 .72rem var(--mono);color:var(--dim);margin-top:.45rem}
+.grade{font-size:.82rem;color:var(--mist);text-align:center}
+.dots{font-size:1.1rem;letter-spacing:.12em;color:var(--amber)}
+.verdict{font-size:.92rem}
+.filters{display:flex;flex-wrap:wrap;gap:.9rem;align-items:flex-end;margin-bottom:1rem}
+.filters label{display:flex;flex-direction:column;gap:.3rem;font:500 .68rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mist)}
+.filters input,.filters select{background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;font:400 .9rem var(--body);min-width:170px}
+.btn{background:var(--amber);color:var(--ink);border:0;border-radius:99px;padding:.6rem 1.2rem;font:500 .85rem var(--body);cursor:pointer}
+.btn:hover{opacity:.88}
+#count{font:400 .78rem var(--mono);color:var(--dim);margin-bottom:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;font:500 .66rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--mist);padding:.7rem .6rem;border-bottom:1px solid var(--line);background:var(--ink)}
+td{padding:.9rem .6rem;border-bottom:1px solid var(--line);vertical-align:top;color:var(--mist)}
+td b,td .t a{color:var(--paper)}
+td .t{font-weight:500;margin-bottom:.2rem}
+td .t a{text-decoration:none}td .t a:hover{color:var(--amber)}
+td small{font:400 .7rem var(--mono);color:var(--dim)}
+tr{transition:background .6s}
+.flag{margin-top:.4rem;font-size:.76rem;color:var(--amber)}
+.pill,.ac,.badge{display:inline-block;font:500 .7rem var(--body);padding:.18rem .55rem;border-radius:99px;margin:0 .25rem .25rem 0;white-space:nowrap}
+.pill.C,.ac.c{background:rgba(255,122,133,.16);color:var(--cC)}
+.pill.D,.ac.d{background:rgba(110,168,255,.16);color:var(--cD)}
+.pill.I,.ac.m{background:rgba(163,171,194,.16);color:var(--cI)}
+.pill.M,.ac.n{background:rgba(255,180,84,.16);color:var(--cM)}
+.badge{border:1px dashed var(--paper);color:var(--paper)}
+.syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1rem}
+.syn h3{margin-bottom:.7rem}.syn h3 span{font-family:var(--mono);color:var(--amber);margin-right:.3rem}
+.syn p{font-size:.92rem;color:var(--mist)}.syn p b{color:var(--paper)}
+.op{background:radial-gradient(120% 80% at 100% 0,rgba(255,180,84,.08),transparent 60%),var(--ink)}
+.oplabel{display:inline-block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink);background:var(--amber);padding:.3rem .7rem;border-radius:99px;margin-bottom:1rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
+.two ol,.two ul{padding-left:1.2rem;color:var(--mist);font-size:.93rem}
+.two li{margin-bottom:.8rem}.two li b{color:var(--paper)}
+.two h3{margin:1.2rem 0 .8rem}
+.prisma{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.84rem}
+.pb{border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;background:rgba(19,33,74,.35);color:var(--mist)}
+.pb b{display:block;font:300 1.5rem var(--body);color:var(--paper)}
+.pb.x{border-style:dashed;color:var(--dim)}
+.arrow{text-align:center;color:var(--amber)}
+.log li{margin-bottom:1rem;color:var(--mist)}.log li b{color:var(--paper)}
+footer{padding-block:3rem;color:var(--dim);font-size:.84rem}
+footer .w{display:grid;gap:.6rem}
+@media (max-width:900px){
+ .erow{grid-template-columns:1fr}.grade{text-align:left}.two,.prisma{grid-template-columns:1fr}
+ .hero::before{inset:0;background-position:70% 10%;background-size:auto 60%;opacity:.4}
+ .hero::after{background:linear-gradient(0deg,var(--ink) 30%,rgba(7,13,31,.7))}
+ .credit{position:static;text-align:left;margin:0 1.5rem 1rem}
+ .stack thead{display:none}.stack tr,.stack td{display:block}.stack tr{padding:.8rem 0;border-bottom:1px solid var(--line)}
+ .stack td{border:0;padding:.25rem 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font:500 .62rem var(--mono);text-transform:uppercase;color:var(--dim)}
+ nav.sec{display:none}.live{margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<a class="skip" href="#map">Skip to content</a>
+<header class="top"><div class="w">
+<a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 22 16 9l8 13H8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="9" r="3" fill="currentColor"/><circle cx="8" cy="22" r="2.4" fill="currentColor"/><circle cx="24" cy="22" r="2.4" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="currentColor" opacity=".6"/></svg><span>LNM Living Review<small>Version 1 · since 2015</small></span></a>
+<nav class="sec" aria-label="Sections"><a href="#timeline">Timeline</a><a href="#map">Evidence map</a><a href="#studies">Studies</a><a href="#synthesis">Synthesis</a><a href="#opinion">Our view</a><a href="#methods">Methods</a><a href="#changes">Changelog</a></nav>
+<span class="live"><i></i>Living</span>
+</div></header>
 
-<header class="band">
-<div class="w hero">
-<div>
-<h1>¿El lesion network mapping mide redes de síntomas o la forma del conectoma?</h1>
-<p class="lead">Revisión sistemática viva, versión 1. Controversia metodológica, de 2015 a diciembre de 2026.</p>
-<p>Conclusión a diciembre de 2026: los dos bandos tienen parte de razón, pero responden preguntas distintas. Que los mapas promedio de LNM heredan el degree y la PC1 del conectoma está bien establecido, y ambos lados lo aceptan. También hay evidencia razonable de que los diseños controlados con permutación de etiquetas no generan falsos positivos sistemáticos causados por el conectoma. Lo que sigue sin demostrarse es que los mapas resultantes sean específicos de un síntoma y que predigan desenlaces clínicos mejor que un mapa genérico del conectoma.</p>
+<main>
+<div class="hero">
+<div class="w"><div class="copy">
+<p class="eyebrow">Living systematic review · version 1 · 2015 to December 2026</p>
+<h1>Does lesion network mapping measure symptom networks, <em>or the shape of the connectome?</em></h1>
+<p class="lead">Conclusion as of December 2026: both sides are partly right, but they answer different questions. That average LNM maps inherit connectome degree and PC1 is well established, and both sides accept it. There is also reasonable evidence that controlled designs with label permutation do not produce systematic connectome-driven false positives. What remains unproven is that the resulting maps are specific to a symptom and predict clinical outcomes better than a generic connectome map.</p>
 <div class="figs">
-<div><b id="nInc">37</b><span>estudios incluidos</span></div>
-<div><b id="n26">20</b><span>publicados en 2026</span></div>
-<div><b>15 dic 2026</b><span>última búsqueda</span></div>
+<div><b id="nInc">37</b><span>studies in v1</span></div>
+<div><b id="n26">20</b><span>published in 2026</span></div>
+<div><b id="nNew">1</b><span>screened in for v2</span></div>
+<div><b>16 Dec 2026</b><span>last search</span></div>
 </div>
-<p class="note" id="estado"><b>Estado: activa.</b> Versión 1, publicada el 15 de diciembre de 2026. La búsqueda automática corre cada semana; los candidatos pendientes de cribado están en los <a href="https://github.com/nielspac177/lnm-living-review/issues?q=label%3Acribado">Issues con la etiqueta «cribado»</a>. Próxima versión: cuando se cumpla un criterio del <a href="https://github.com/nielspac177/lnm-living-review/blob/main/protocol/PROTOCOL.md">protocolo</a>, y a más tardar en junio de 2027.</p>
+<p class="status" id="status"><b>Status: active.</b> Version 1 was released on 15 December 2026. An automated search runs every week; candidates waiting for screening are in the <a href="https://github.com/nielspac177/lnm-living-review/issues?q=label%3Ascreening">Issues labelled “screening”</a>. Studies already screened in for version 2 are marked <span class="badge">v2</span>; they do not change the v1 certainty grades. Next version: when a criterion in the <a href="https://github.com/nielspac177/lnm-living-review/blob/main/protocol/PROTOCOL.md">protocol</a> is met, and no later than June 2027.</p>
+</div></div>
+<p class="credit">Render: fs_LR 32k cortex, Melbourne subcortex atlas and a Medtronic 3389 lead model in MNI space, made with the General Neuroimage Viewer. Illustrative only.</p>
 </div>
-<div>
-<h3>El debate, mes a mes en 2026</h3>
-<div class="legend"><span><i class="k c-C"></i>Crítica</span><span><i class="k c-D"></i>Defensa</span><span><i class="k c-I"></i>Intermedia</span><span><i class="k c-M"></i>Método nuevo</span></div>
+
+<section id="timeline"><div class="w">
+<p class="eyebrow">01 · Timeline</p>
+<h2>The debate, month by month in 2026</h2>
+<div class="legend"><span><i class="k-C"></i>Critique</span><span><i class="k-D"></i>Defence</span><span><i class="k-I"></i>Intermediate</span><span><i class="k-M"></i>New method</span><span><i class="k-new"></i>Screened in for v2</span></div>
 <div class="scroll"><div class="tl" id="tl"></div></div>
-<p class="note">Cada bloque es un estudio. La columna «2015–25» agrupa los antecedentes. Toca un bloque para ir a su fila en la tabla.</p>
-</div>
-</div>
-</header>
+<p class="note">Each block is a study. The “2015–25” column groups the background work. Select a block to jump to its row in the table.</p>
+</div></section>
 
-<nav class="scroll" aria-label="Secciones">
-<a href="#mapa">Mapa de evidencia</a><a href="#tabla">Tabla de estudios</a><a href="#sintesis">Síntesis por afirmación</a><a href="#opinion">Nuestra opinión</a><a href="#metodos">Métodos y PRISMA</a><a href="#cambios">Registro de cambios</a>
-</nav>
-
-<section class="band" id="mapa">
-<div class="w">
-<h2>Mapa de evidencia: siete afirmaciones, con su grado de certeza</h2>
-<p>Cada barra cuenta los estudios cuya evidencia empírica o analítica favorece a la crítica (rojo), a la defensa (azul), es mixta (gris) o propone una corrección (ocre). La certeza es un juicio propio de estilo GRADE: alta, moderada, baja o muy baja. Considera el diseño, si hubo revisión por pares, la consistencia y si se usó una verdad de referencia. No es un voto por número de estudios.</p>
+<section id="map" class="alt"><div class="w">
+<p class="eyebrow">02 · Evidence map</p>
+<h2>Seven claims, with their certainty</h2>
+<p class="intro">Each bar counts the studies whose empirical or analytical evidence favours the critique (red), the defence (blue), is mixed (grey) or proposes a correction (amber). Certainty is our own GRADE-style judgement: high, moderate, low or very low. It considers design, peer review, consistency and whether a ground truth was used. It is not a vote count.</p>
+<label class="toggle"><input type="checkbox" id="incNew"> Include studies screened in for v2 in the bars (grades stay at v1)</label>
 <div class="emap" id="emap"></div>
-</div>
-</section>
+</div></section>
 
-<section class="band" id="tabla" style="background:var(--soft)">
-<div class="w">
-<h2>Los 37 estudios incluidos</h2>
-<p>Cada número se cotejó con el abstract o el PDF; la columna «Fuente» indica cuál se usó. «Sin PDF» quiere decir que solo se leyó el abstract o, si no lo hay, solo los metadatos. Todos los DOI se verificaron en CrossRef el 15 de diciembre de 2026.</p>
+<section id="studies"><div class="w">
+<p class="eyebrow">03 · Studies</p>
+<h2>Included studies</h2>
+<p class="intro">Every number was checked against the abstract or the PDF; the “Source” column says which. “No PDF” means only the abstract or, if there was none, only the metadata was read. All DOIs were verified on CrossRef.</p>
 <div class="filters">
-<label for="fq">Buscar<input id="fq" type="search" placeholder="autor, conectoma, PC1…"></label>
-<label for="fp">Postura<select id="fp"><option value="">Todas</option><option value="C">Crítica</option><option value="D">Defensa</option><option value="I">Intermedia</option><option value="M">Método nuevo</option></select></label>
-<label for="fa">Afirmación<select id="fa"><option value="">Todas</option></select></label>
-<label for="ft">Tipo<select id="ft"><option value="">Todos</option><option value="art">Artículo revisado</option><option value="pre">Preprint</option><option value="car">Carta o comentario</option></select></label>
-<button class="btn" id="fr" type="button">Limpiar</button>
+<label for="fq">Search<input id="fq" type="search" placeholder="author, connectome, PC1…"></label>
+<label for="fp">Position<select id="fp"><option value="">All</option><option value="C">Critique</option><option value="D">Defence</option><option value="I">Intermediate</option><option value="M">New method</option></select></label>
+<label for="fa">Claim<select id="fa"><option value="">All</option></select></label>
+<label for="ft">Type<select id="ft"><option value="">All</option><option value="art">Peer-reviewed article</option><option value="pre">Preprint</option><option value="car">Letter or comment</option></select></label>
+<label for="fv">Version<select id="fv"><option value="">All</option><option value="v1">v1</option><option value="v2">Screened in for v2</option></select></label>
+<button class="btn" id="fr" type="button">Clear</button>
 </div>
-<div id="count"></div>
+<div id="count" aria-live="polite"></div>
 <div class="scroll">
 <table class="stack" id="tb">
-<thead><tr><th>Estudio</th><th>Postura</th><th>Pregunta y diseño</th><th>Datos y conectoma</th><th>Resultado principal</th><th>Afirmaciones</th><th>Fuente</th></tr></thead>
+<thead><tr><th>Study</th><th>Position</th><th>Question and design</th><th>Data and connectome</th><th>Main result</th><th>Claims</th><th>Source</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
-<p class="note">En «Afirmaciones», el color indica a qué lado favorece el estudio en esa pregunta: rojo, la crítica; azul, la defensa; gris, mixto; ocre, propone un método.</p>
-</div>
-</section>
+<p class="note">In “Claims”, the colour shows which side the study favours on that question: red, the critique; blue, the defence; grey, mixed; amber, proposes a method.</p>
+</div></section>
 
-<section class="band" id="sintesis">
-<div class="w">
-<h2>Síntesis: lo que muestra la evidencia en cada afirmación</h2>
+<section id="synthesis" class="alt"><div class="w">
+<p class="eyebrow">04 · Synthesis (v1)</p>
+<h2>What the evidence shows for each claim</h2>
 <div class="syn">
-<div>
-<h3><span>(a)</span> Los mapas sí cargan el degree y la PC1 del conectoma</h3>
-<p>Es el punto más sólido de la crítica. En 102 mapas publicados, nueve propiedades básicas del conectoma GSP1000 explican en promedio el 93 % de la varianza de los mapas LNM y el 79 % de los sLNM. Algunos correlacionan casi por completo con el degree: esquizofrenia, r = 0.97, y TOC, r = 0.96 (van den Heuvel 2026). Con 2950 ictus, Petersen replica la convergencia en la inferencia paramétrica: r = 0.58 con el degree y r = 0.94 entre dominios cognitivos. Treeratana halla |r| = 0.58–0.65 con la PC1, y Zaugg & Litvak confirman el sesgo hacia el autovector principal. Siddiqi y colaboradores aceptan el resultado matemático si las lesiones son aleatorias y no se solapan. Hay dos matices. Meng corrige la base de datos (81 redes) y obtiene una r media con el degree de 0.27, con 23 redes de correlación negativa. Y Edelman muestra que la convergencia crece con el tamaño de la lesión, según una ley de potencias (R² 0.29–0.47).</p>
-<p><b>Certeza alta</b> para los mapas de sensibilidad o promedio; <b>moderada</b> en cuanto a cuánto queda en los contrastes controlados.</p>
+<div class="card">
+<h3><span>(a)</span> The maps do carry connectome degree and PC1</h3>
+<p>This is the strongest point of the critique. Across 102 published maps, nine basic properties of the GSP1000 connectome explain on average 93% of the variance of LNM maps and 79% of sLNM maps. Some correlate almost completely with degree: schizophrenia, r = 0.97, and OCD, r = 0.96 (van den Heuvel 2026). With 2950 strokes, Petersen replicates the convergence under parametric inference: r = 0.58 with degree and r = 0.94 between cognitive domains. Treeratana finds |r| = 0.58–0.65 with PC1, and Zaugg &amp; Litvak confirm the bias toward the leading eigenvector. Siddiqi and colleagues accept the mathematical result if lesions are random and do not overlap. There are two caveats. Meng corrects the database (81 networks) and obtains a mean r with degree of 0.27, with 23 negatively correlated networks. And Edelman shows that convergence grows with lesion size, following a power law (R² 0.29–0.47).</p>
+<p><b>High certainty</b> for sensitivity or average maps; <b>moderate</b> as to how much remains in controlled contrasts.</p>
 </div>
-<div>
-<h3><span>(b)</span> En diseños controlados no hay falsos positivos sistemáticos</h3>
-<p>Es la pregunta que responde el artículo de <i>Brain</i>. Wawrzyniak y colaboradores usan 4 cohortes con casos y controles de la misma población (n = 49, 101, 200 y 47) y al menos 4 millones de permutaciones. Los mapas de sesgo apenas coinciden entre cohortes (R² medio del 5.9 %), las 10 primeras PC del conectoma no los explican de forma sistemática y los hallazgos no se concentran en zonas de alto sesgo. En el preprint, con 3 cohortes, el R² entre mapas de sesgo era de 0.4–0.8 %. Hay una salvedad que el abstract no muestra: en dos cohortes las 10 PC explicaban el 32 % y el 37 % del mapa de sesgo, y los conectomas eran pequeños (NKI con n = 50 y 65, HCP con n = 98), no GSP1000. Apuntan en la misma dirección Siddiqi (0 falsos positivos con t > 10; 4.6 % con t = 3), Petersen (la permutación de etiquetas da redes distintas) y Cui (ninguna región sobrevive con lesiones mezcladas o sintéticas). Del otro lado, van den Heuvel reporta que 70 de 78 mapas no superan un nulo de lesiones aleatorias, pero ese nulo no usa controles de la misma cohorte.</p>
-<p><b>Certeza moderada</b> a favor de la defensa, solo para la inferencia dentro de un estudio con controles de la misma cohorte.</p>
+<div class="card">
+<h3><span>(b)</span> Controlled designs show no systematic false positives</h3>
+<p>This is the question the <i>Brain</i> article answers. Wawrzyniak and colleagues use 4 cohorts with cases and controls from the same population (n = 49, 101, 200 and 47) and at least 4 million permutations. Bias maps barely agree across cohorts (mean R² 5.9%), the first 10 connectome PCs do not explain them systematically, and findings are not concentrated in high-bias areas. In the preprint, with 3 cohorts, R² between bias maps was 0.4–0.8%. One caveat the abstract does not show: in two cohorts the 10 PCs explained 32% and 37% of the bias map, and the connectomes were small (NKI with n = 50 and 65, HCP with n = 98), not GSP1000. Siddiqi (0 false positives at t > 10; 4.6% at t = 3), Petersen (label permutation gives distinct networks) and Cui (no region survives with mixed or synthetic lesions) point the same way. On the other side, van den Heuvel reports that 70 of 78 maps do not beat a random-lesion null, but that null does not use same-cohort controls.</p>
+<p><b>Moderate certainty</b> in favour of the defence, only for within-study inference with same-cohort controls.</p>
 </div>
-<div>
-<h3><span>(c)</span> La especificidad existe, pero es modesta y depende del diseño</h3>
-<p>A favor: la mediana de similitud es r = 0.44 entre mapas del mismo síntoma y r = 0.09 entre síntomas distintos (Siddiqi, 1090 lesiones). Un clasificador k-NN separa 3 de 4 trastornos, aunque con precisión de 0.58–0.61; la esquizofrenia queda en 0.51, p = 0.41 (Edelman, enero). Separar la cognición general g reduce la correlación entre mapas de dominios distintos (Sozer, p = 0.003 en fLNM). En contra: los mapas con nulos de lesión aleatoria siguen correlacionando |r| ≈ 0.41–0.43 entre afecciones no relacionadas (van den Heuvel, septiembre). rLNM deja la repetición en 67 trastornos (Libedinsky). Y al emparejar por tamaño de lesión desaparece la clasificación de afasia (p de &lt;0.001 a 0.06) y de TOC (de 0.005 a 0.42) (Edelman, octubre). Gran parte del desacuerdo es sobre qué métrica cuenta: la similitud global entre mapas o las diferencias locales significativas.</p>
-<p><b>Certeza baja.</b></p>
+<div class="card">
+<h3><span>(c)</span> Specificity exists, but it is modest and design-dependent</h3>
+<p>For: median similarity is r = 0.44 between maps of the same symptom and r = 0.09 between different symptoms (Siddiqi, 1090 lesions). A k-NN classifier separates 3 of 4 disorders, though with accuracy of 0.58–0.61; schizophrenia stays at 0.51, p = 0.41 (Edelman, January). Separating general cognition g reduces the correlation between maps of different domains (Sozer, p = 0.003 for fLNM). Against: maps built with random-lesion nulls still correlate |r| ≈ 0.41–0.43 between unrelated conditions (van den Heuvel, September). rLNM leaves the repetition in place across 67 disorders (Libedinsky). And matching for lesion size removes the classification of aphasia (p from &lt;0.001 to 0.06) and OCD (from 0.005 to 0.42) (Edelman, October). Much of the disagreement is about which metric counts: global similarity between maps or significant local differences.</p>
+<p><b>Low certainty.</b></p>
 </div>
-<div>
-<h3><span>(d)</span> El conectoma cambia poco el resultado, y eso no basta</h3>
-<p>En manía, los mapas obtenidos con 5 configuraciones de conectoma (HCP 3T de 937 y 155 sujetos, HCP 7T, MPI-Leipzig) correlacionan r = 0.85–0.99 sin umbral y r = 0.74–0.81 con corrección FWE (Cotovio 2022). Van den Heuvel encuentra que aleatorizar las conexiones del conectoma deja mapas parecidos al original (r = 0.66–0.94). El título del preprint de Wawrzyniak dice «independiente del conectoma», pero el estudio no sustituye un conectoma por otro en la misma cohorte. Ningún estudio de la controversia compara un conectoma emparejado por edad o enfermedad, por ejemplo uno de adultos mayores para el ictus, con GSP1000. Ojo: si todos los conectomas comparten una PC1 parecida, la estabilidad entre ellos es justo lo que predice la crítica.</p>
-<p><b>Certeza baja.</b></p>
+<div class="card">
+<h3><span>(d)</span> The connectome changes the result little, and that is not enough</h3>
+<p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85–0.99 unthresholded and r = 0.74–0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66–0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. Note: if all connectomes share a similar PC1, stability across them is exactly what the critique predicts.</p>
+<p><b>Low certainty.</b></p>
 </div>
-<div>
-<h3><span>(e)</span> ℓᵀC reproduce los mapas sin umbral, no la inferencia completa</h3>
-<p>Van den Heuvel valida su compresión del pipeline: frente a Lead-DBS completo da r = 0.96 en 100 lesiones de pacientes y 100 sintéticas, y sustituye la t por la media porque la varianza entre conexiones es homogénea (r = 0.99). Zaugg encuentra r = 0.99 entre parcelas y vóxeles. Siddiqi objeta que se usó un atlas de 1000 parcelas en lugar de unos 300 000 vóxeles, ROI retrazadas y mapas promedio sin las pruebas de sensibilidad, especificidad y conjunción. Yeldesbay añade que la formulación matricial no permite umbralizar los mapas semilla. Nadie ha comparado sistemáticamente las dos formas a nivel de mapas umbralizados con contrastes de especificidad.</p>
-<p><b>Certeza moderada</b> para los mapas sin umbral; <b>no demostrado</b> para el pipeline inferencial completo. Abajo hay una nota técnica.</p>
+<div class="card">
+<h3><span>(e)</span> ℓᵀC reproduces unthresholded maps, not the full inference</h3>
+<p>Van den Heuvel validates their compression of the pipeline: against full Lead-DBS it gives r = 0.96 in 100 patient lesions and 100 synthetic ones, and replaces the t-statistic with the mean because variance across connections is homogeneous (r = 0.99). Zaugg finds r = 0.99 between parcels and voxels. Siddiqi objects that a 1000-parcel atlas was used instead of about 300,000 voxels, with retraced ROIs and average maps without the sensitivity, specificity and conjunction tests. Yeldesbay adds that the matrix formulation cannot threshold seed maps. No one has systematically compared the two forms at the level of thresholded maps with specificity contrasts.</p>
+<p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. A technical note follows below.</p>
 </div>
-<div>
-<h3><span>(f)</span> La predicción clínica es débil y a menudo inespecífica</h3>
-<p>Treeratana (cohorte TMS de Boston, n = 25) encuentra que 20 de 22 mapas de trastornos no relacionados predicen la respuesta a TMS igual o mejor que el mapa propio (|r| = 0.402). La migraña es el mejor predictor (|r| = 0.478). Tras controlar la PC1, el mapa propio queda entre los mejores (|r| = 0.256). En ictus, la desconexión funcional indirecta predijo poco (R² 0.01–0.18; Salvalaggio, n = 132). Cohen reanalizó esa cohorte con el puntaje de daño de red y obtuvo un R² medio de 0.27 frente a 0.12, pero con correlación y no con validación fuera de muestra multivariada. Hay más resultados negativos: no predice la supervivencia en glioblastoma (Pini 2024, n = 99), las medidas conectómicas no superan a las espaciales (Sperber 2025, n = 755; son de desconexión estructural) y la asociación con depresión no se replica entre cohortes (Ríos 2025). A favor: la convergencia entre lesiones, TMS y ECP con predicción fuera de muestra (Siddiqi 2021) y el valor añadido a los 12 meses en lenguaje (Bowren 2022).</p>
-<p><b>Certeza baja.</b></p>
+<div class="card">
+<h3><span>(f)</span> Clinical prediction is weak and often nonspecific</h3>
+<p>Treeratana (Boston TMS cohort, n = 25) finds that 20 of 22 maps of unrelated disorders predict TMS response as well as or better than the own map (|r| = 0.402). Migraine is the best predictor (|r| = 0.478). After controlling for PC1, the own map ranks among the best (|r| = 0.256). In stroke, indirect functional disconnection predicted little (R² 0.01–0.18; Salvalaggio, n = 132). Cohen reanalysed that cohort with the network damage score and obtained a mean R² of 0.27 vs 0.12, but with correlation rather than multivariate out-of-sample validation. More negative results: no prediction of survival in glioblastoma (Pini 2024, n = 99), connectomic measures do not beat spatial ones (Sperber 2025, n = 755; structural disconnection), and the association with depression does not replicate across cohorts (Ríos 2025). In favour: convergence between lesions, TMS and DBS with out-of-sample prediction (Siddiqi 2021) and added value at 12 months for language (Bowren 2022).</p>
+<p><b>Low certainty.</b> <span class="badge">v2</span> Screened in since v1: in 3,034 strokes, infarct topography and LNM improved prediction in 6 of 7 cognitive outcomes with pooled cross-validation but in 3 of 7 with leave-one-cohort-out, with gains mostly from structural, not functional, LNM (Petersen, November).</p>
 </div>
-<div>
-<h3><span>(g)</span> Hay muchas correcciones propuestas y ninguna validada con una verdad independiente</h3>
-<p>Las propuestas son: permutar las etiquetas de síntoma (Petersen), un nulo de lesiones que preserva la anatomía con regresión del componente compartido (rLNM, Cui), regresar la PC1 (Treeratana), aplanar los 4 primeros autovalores, que reduce el sesgo de 0.23 a 0.12 (Zaugg), un nulo con restricción de node strength (Zalesky & Cash), nulos analíticos (Yeldesbay), clasificar sobre la variedad de gradientes (Edelman), aislar el núcleo causal de la lesión (Edelman, «bystander»), separar g (Sozer) y la inferencia bayesiana (Klingbeil). Los críticos responden que los nulos solo sustituyen C por C − media(C), que conserva cerca del 81 % de la estructura de las PC1–3 (van den Heuvel, septiembre), y que rLNM equivale a M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay muestra que buena parte del desacuerdo se reduce a elegir el modelo nulo.</p>
-<p><b>Certeza muy baja</b> sobre cuál corrección es la adecuada.</p>
+<div class="card">
+<h3><span>(g)</span> Many corrections proposed, none validated against an independent ground truth</h3>
+<p>The proposals are: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1–3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
+<p><b>Very low certainty</b> about which correction is right.</p>
 </div>
-<div>
-<h3>Nota técnica: por qué ℓᵀC funciona casi bien</h3>
-<p>Para un sujeto, la correlación entre la serie promedio de la lesión L y el vóxel v es Σᵢ∈L sdᵢ·r(i,v) / (|L|·sd(media_L)). Es decir, el patrón espacial de un mapa individual es lineal en la máscara, ponderado por la desviación estándar de cada vóxel, salvo por un escalar propio de cada lesión. Como la correlación espacial no ve ese escalar, ℓᵀC reproduce bien la forma del mapa. Las diferencias aparecen en cuatro pasos: Fisher z y la t entre unos 1000 sujetos (no lineales), umbralizar y binarizar, ponderar lesiones de distinto tamaño (el escalar cambia) y usar el conectoma promedio en vez de calcular por sujeto. <span class="note">Es una derivación propia, no tomada de ningún estudio incluido.</span></p>
+<div class="card">
+<h3>Technical note: why ℓᵀC almost works</h3>
+<p>For one subject, the correlation between the mean series of lesion L and voxel v is Σᵢ∈L sdᵢ·r(i,v) / (|L|·sd(mean_L)). That is, the spatial pattern of an individual map is linear in the mask, weighted by each voxel's standard deviation, up to a lesion-specific scalar. Because spatial correlation does not see that scalar, ℓᵀC reproduces the shape of the map well. Differences appear at four steps: Fisher z and the t-statistic across about 1000 subjects (nonlinear), thresholding and binarizing, weighting lesions of different size (the scalar changes) and using the average connectome instead of computing per subject. <span class="note">This is our own derivation, not taken from any included study.</span></p>
 </div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band op" id="opinion">
-<div class="w">
-<span class="oplabel">Nuestra opinión, no es evidencia</span>
-<h2>Qué dice la evidencia en diciembre de 2026 y qué falta probar</h2>
+<section class="op" id="opinion"><div class="w">
+<span class="oplabel">Our view, not evidence</span>
+<h2>What the evidence says in December 2026, and what remains to be tested</h2>
 <div class="two">
 <div>
-<h3>Qué dice</h3>
+<h3>What it says</h3>
 <ol>
-<li><b>La observación matemática es correcta y ya nadie la discute.</b> Promediar filas de un conectoma de baja dimensión converge al degree cuando las lesiones son muchas, grandes o dispersas. Siddiqi y colaboradores lo aceptan, y Zaugg y Edelman lo cuantifican.</li>
-<li><b>La versión fuerte de la crítica, que el LNM no puede identificar redes, no está respaldada en diseños controlados.</b> El artículo de <i>Brain</i>, que tiene revisión por pares, y los análisis de Siddiqi y Petersen muestran que la inferencia por permutación con controles de la misma cohorte no produce falsos positivos impulsados por el conectoma. Las correcciones de Meng también debilitan la estimación de similitud de van den Heuvel.</li>
-<li><b>La versión débil de la crítica sí se sostiene.</b> Muchos mapas publicados (solo sensibilidad, por coordenadas o sLNM sin control de PC1) comparten un componente grande del conectoma. Su capacidad predictiva puede ser inespecífica (Treeratana) y el tamaño de lesión empuja hacia el degree (Edelman).</li>
-<li><b>El artículo de <i>Brain</i> responde la pregunta (b), no la (c) ni la (f).</b> Demuestra que el método no produce falsos positivos por el conectoma dentro de un estudio. No demuestra que el mapa resultante sea específico del síntoma ni que sea útil en clínica.</li>
-<li><b>Sobre si van den Heuvel malinterpretó el método:</b> sí, en parte. Omitió los contrastes de especificidad, usó entradas retrazadas en un atlas y su base de datos tiene errores (Meng). Pero su pipeline comprimido reproduce los mapas sin umbral del pipeline completo (r = 0.96), así que el mecanismo que describe sí opera en esa etapa.</li>
+<li><b>The mathematical observation is correct and no one disputes it any more.</b> Averaging rows of a low-dimensional connectome converges to degree when lesions are many, large or scattered. Siddiqi and colleagues accept it, and Zaugg and Edelman quantify it.</li>
+<li><b>The strong version of the critique, that LNM cannot identify networks, is not supported in controlled designs.</b> The peer-reviewed <i>Brain</i> article and the analyses by Siddiqi and Petersen show that permutation inference with same-cohort controls does not produce connectome-driven false positives. Meng's corrections also weaken van den Heuvel's similarity estimate.</li>
+<li><b>The weak version of the critique does hold.</b> Many published maps (sensitivity only, coordinate-based, or sLNM without PC1 control) share a large connectome component. Their predictive value can be nonspecific (Treeratana), and lesion size pushes them toward degree (Edelman).</li>
+<li><b>The <i>Brain</i> article answers question (b), not (c) or (f).</b> It shows the method does not produce connectome-driven false positives within a study. It does not show that the resulting map is symptom-specific or clinically useful.</li>
+<li><b>On whether van den Heuvel misread the method:</b> partly, yes. They omitted the specificity contrasts, used retraced inputs in an atlas, and their database has errors (Meng). But their compressed pipeline reproduces the unthresholded maps of the full pipeline (r = 0.96), so the mechanism they describe does operate at that stage.</li>
 </ol>
-<p class="note">Sobre autorías: John Rolston y Michael Fox firman Siddiqi 2026. Wawrzyniak, Klingbeil, Saur y Stockert firman tanto los dos trabajos de sesgo como el estudio bayesiano de depresión.</p>
+<p class="note">On authorship: John Rolston and Michael Fox are authors of Siddiqi 2026. Wawrzyniak, Klingbeil, Saur and Stockert are authors of both bias papers and the Bayesian depression study.</p>
 </div>
 <div>
-<h3>Qué falta para establecer la confiabilidad</h3>
+<h3>What is needed to establish reliability</h3>
 <ol>
-<li><b>Validación contra desenlaces objetivos no conductuales.</b> ¿Las regiones del mapa LNM muestran atrofia remota o degeneración secundaria en la RM longitudinal, hipometabolismo en FDG-PET (diásquisis) o cambios en la conectividad del propio paciente? ¿Y lo predicen mejor que un mapa de degree o de PC1 emparejado?</li>
-<li><b>Ground truth causal y prospectiva.</b> Ensayos aleatorizados y ciegos de TMS que comparen una diana elegida con LNM específico del síntoma contra una diana de control emparejada en degree o PC1. Sumar respuestas evocadas por estimulación intracraneal (SEEG). La convergencia retrospectiva no es suficiente.</li>
-<li><b>Controles negativos obligatorios en cada artículo:</b> reportar el mapa contra el degree, la PC1, mapas de síntomas no relacionados y un nulo emparejado por tamaño de lesión, como hizo Treeratana.</li>
-<li><b>Replicación entre conectomas y cohortes con pruebas preespecificadas:</b> las mismas lesiones en GSP1000, HCP y un conectoma emparejado por edad, y la conectividad individual del paciente cuando exista.</li>
-<li><b>Simulaciones con lesiones realistas</b> (territorios vasculares, distribución de volúmenes como la de ATLAS) y redes de verdad conocida. Las esferas de 4 mm subestiman el efecto del tamaño.</li>
-<li><b>Preregistro y colaboración adversarial:</b> que los grupos de Fox/Siddiqi y de van den Heuvel/Cocchi acuerden de antemano un conjunto de datos común y un criterio operativo de «específico». También máscaras y código abiertos.</li>
+<li><b>Validation against objective, non-behavioural outcomes.</b> Do the regions of an LNM map show remote atrophy or secondary degeneration on longitudinal MRI, hypometabolism on FDG-PET (diaschisis), or changes in the patient's own connectivity? And do they predict this better than a matched degree or PC1 map?</li>
+<li><b>Causal, prospective ground truth.</b> Randomized, blinded TMS trials comparing a target chosen by symptom-specific LNM with a control target matched for degree or PC1. Add intracranial stimulation-evoked responses (SEEG). Retrospective convergence is not enough.</li>
+<li><b>Mandatory negative controls in every paper:</b> report the map against degree, PC1, maps of unrelated symptoms and a lesion-size-matched null, as Treeratana did.</li>
+<li><b>Replication across connectomes and cohorts with prespecified tests:</b> the same lesions in GSP1000, HCP and an age-matched connectome, and the patient's own connectivity when available.</li>
+<li><b>Simulations with realistic lesions</b> (vascular territories, volume distributions like ATLAS) and ground-truth networks. 4 mm spheres underestimate the effect of size.</li>
+<li><b>Preregistration and adversarial collaboration:</b> the Fox/Siddiqi and van den Heuvel/Cocchi groups agree in advance on a shared dataset and an operational criterion for “specific”. Also open masks and code.</li>
 </ol>
 </div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band" id="metodos">
-<div class="w">
-<h2>Métodos: cómo se buscó y qué se incluyó</h2>
+<section id="methods"><div class="w">
+<p class="eyebrow">05 · Methods</p>
+<h2>How we searched and what we included</h2>
 <div class="two">
 <div>
-<h3>Estrategia de búsqueda (15 de diciembre de 2026)</h3>
+<h3>Search strategy (15 December 2026)</h3>
 <ul>
-<li><b>Undermind:</b> deep search dedicada, «LNM validity controversy living systematic review», en el espacio de trabajo efd0eac5…; 85 artículos relevantes. Además, tres búsquedas semánticas en la biblioteca y el corpus (desde 2024) y citas hacia adelante desde van den Heuvel 2026, Siddiqi 2026, Zalesky & Cash 2026 y Wawrzyniak 2026: 143 registros.</li>
-<li><b>PubMed:</b> <code>"lesion network mapping" AND (specificity OR validity OR "null model" OR connectome OR bias OR methodological)</code>, ordenado por fecha; 40 registros.</li>
-<li><b>Europe PMC</b> (indexa preprints de bioRxiv y medRxiv): <code>"lesion network mapping" AND (van den Heuvel OR "null model" OR "principal component" OR specificity OR robust) AND PUB_YEAR:[2025 TO 2026]</code>; 15 registros.</li>
-<li><b>Citas hacia atrás:</b> las referencias de los artículos semilla para el período 2015–2022, entre ellas los intercambios de cartas en <i>Brain</i>.</li>
-<li><b>Verificación:</b> los 37 DOI se resolvieron en la API de CrossRef y su título, primer autor y año coincidieron con lo esperado.</li>
+<li><b>Undermind:</b> a dedicated deep search, “LNM validity controversy living systematic review”; 85 relevant papers. Plus three semantic searches in the library and corpus (from 2024) and forward citations from van den Heuvel 2026, Siddiqi 2026, Zalesky &amp; Cash 2026 and Wawrzyniak 2026: 143 records.</li>
+<li><b>PubMed:</b> <code>"lesion network mapping" AND (specificity OR validity OR "null model" OR connectome OR bias OR methodological)</code>, sorted by date; 40 records.</li>
+<li><b>Europe PMC</b> (indexes bioRxiv and medRxiv preprints): <code>"lesion network mapping" AND (van den Heuvel OR "null model" OR "principal component" OR specificity OR robust) AND PUB_YEAR:[2025 TO 2026]</code>; 15 records.</li>
+<li><b>Backward citations:</b> references of the seed papers for 2015–2022, including the letter exchanges in <i>Brain</i>.</li>
+<li><b>Verification:</b> all DOIs resolved on the CrossRef API, and their title, first author and year matched.</li>
+<li><b>Since v1:</b> PubMed and Europe PMC run automatically every Monday from the date of the last logged search (<a href="https://github.com/nielspac177/lnm-living-review/blob/main/data/searches.csv">search log</a>).</li>
 </ul>
-<h3>Criterios</h3>
-<p><b>Inclusión:</b> trabajos de 2015 a 2026 de cualquier tipo (artículo, preprint, carta, comentario) que pongan a prueba, critiquen o defiendan la validez, la especificidad o el valor predictivo del LNM con conectoma normativo. También el método análogo de desconexión cuando aborda la misma pregunta. <b>Exclusión:</b> aplicaciones de LNM a un síntoma sin prueba metodológica, revisiones sin datos nuevos y prensa.</p>
+<h3>Criteria</h3>
+<ul>
+<li><b>Inclusion:</b> work from 2015 to 2026 of any type (article, preprint, letter, comment) that tests, criticizes or defends the validity, specificity or predictive value of LNM with a normative connectome. Also the analogous disconnection method when it addresses the same question.</li>
+<li><b>Exclusion:</b> applications of LNM to one symptom without a methodological test, reviews without new data, and press.</li>
+</ul>
 </div>
 <div>
-<h3>Diagrama de flujo PRISMA</h3>
+<h3>PRISMA flow diagram (v1)</h3>
 <div class="prisma">
-<div class="pb"><b>283</b>registros identificados (Undermind 228, PubMed 40, Europe PMC 15)</div><div class="pb x">Duplicados eliminados ≈ 85 (deduplicación manual por DOI y título; cifra aproximada)</div>
-<div class="arrow">↓</div><div class="sp"></div>
-<div class="pb"><b>≈ 198</b>registros únicos revisados por título y abstract</div><div class="pb x"><b>≈ 152</b>excluidos: aplicaciones a síntomas concretos, métodos no relacionados</div>
-<div class="arrow">↓</div><div class="sp"></div>
-<div class="pb"><b>46</b>evaluados a texto completo o abstract</div><div class="pb x"><b>9</b>excluidos: revisión narrativa (Fox 2018), revisión de aplicaciones (Nabizadeh 2023), mapeo de lesión y síntoma sin LNM (Bey 2026, Moore 2025), prensa (2 notas de The Transmitter), aplicación sustituida (Klingbeil 2023), fiabilidad de desconexión estructural fuera de alcance (2)</div>
-<div class="arrow">↓</div><div class="sp"></div>
-<div class="pb"><b>37</b>estudios incluidos (<span id="nT"></span>)</div><div class="sp"></div>
+<div class="pb"><b>283</b>records identified (Undermind 228, PubMed 40, Europe PMC 15)</div><div class="pb x">Duplicates removed ≈ 85 (manual deduplication by DOI and title; approximate)</div>
+<div class="arrow">↓</div><div></div>
+<div class="pb"><b>≈ 198</b>unique records screened by title and abstract</div><div class="pb x"><b>≈ 152</b>excluded: applications to specific symptoms, unrelated methods</div>
+<div class="arrow">↓</div><div></div>
+<div class="pb"><b>46</b>assessed in full text or abstract</div><div class="pb x"><b>9</b>excluded: narrative review (Fox 2018), review of applications (Nabizadeh 2023), lesion-symptom mapping without LNM (Bey 2026, Moore 2025), press (2 articles in The Transmitter), superseded application (Klingbeil 2023), structural disconnection reliability out of scope (2)</div>
+<div class="arrow">↓</div><div></div>
+<div class="pb"><b>37</b>studies included (<span id="nT"></span>)</div><div class="pb"><b id="nNew2">1</b>screened in for v2 since then, from 2 new records (<a href="https://github.com/nielspac177/lnm-living-review/blob/main/data/screening.csv">screening log</a>)</div>
 </div>
-<p class="note">Las cifras de duplicados y de exclusión por título y abstract son aproximadas. Las de texto completo e inclusión son exactas.</p>
-<h3>Limitaciones</h3>
+<p class="note">Duplicate and title/abstract exclusion counts are approximate. Full-text and inclusion counts are exact. Following Kahale approach 4, v2 will show the cumulative searches and the latest update separately.</p>
+<h3>Limitations</h3>
 <ul>
-<li>Once trabajos se leyeron sin PDF; están marcados en la columna «Fuente». Lo más relevante: de Zalesky & Cash y de Pini 2026 (<i>Nat Neurosci</i>) no hay abstract, así que se describen por fuentes secundarias o por el título. De Wawrzyniak 2026 en <i>Brain</i> solo se leyó el abstract; los detalles de diseño vienen de su preprint.</li>
-<li>Hay versiones distintas en dos preprints. CrossRef da otro título para Petersen («Ensuring anatomical specificity…») y para Cui («…symptom-specific circuits»). El abstract indexado de Cui menciona r = 0.12 frente a 0.33 y una predicción en 56 pacientes que no están en el PDF leído (v1), cuyo abstract dice 333 lesiones y sus métodos suman 384.</li>
-<li>Un solo revisor hizo la extracción, con ayuda de agentes de lectura de texto completo; no hubo doble extracción.</li>
+<li>Eleven studies were read without the PDF; they are marked in the “Source” column. Most relevant: Zalesky &amp; Cash and Pini 2026 (<i>Nat Neurosci</i>) have no abstract, so they are described from secondary sources or the title. For Wawrzyniak 2026 in <i>Brain</i> only the abstract was read; design details come from its preprint.</li>
+<li>Two preprints have differing versions. CrossRef gives another title for Petersen (“Ensuring anatomical specificity…”) and for Cui (“…symptom-specific circuits”). Cui's indexed abstract mentions r = 0.12 vs 0.33 and a prediction in 56 patients that are not in the PDF read (v1), whose abstract says 333 lesions while its methods add up to 384.</li>
+<li>One reviewer did the extraction, helped by full-text reading agents; there was no double extraction.</li>
 </ul>
 </div>
 </div>
-</div>
-</section>
+</div></section>
 
-<section class="band" id="cambios" style="background:var(--soft)">
-<div class="w">
-<h2>Registro de cambios</h2>
+<section id="changes" class="alt"><div class="w">
+<p class="eyebrow">06 · Changelog</p>
+<h2>Versions</h2>
 <ul class="log">
-<li><b>v1, 15 de diciembre de 2026.</b> Búsqueda inicial en Undermind, PubMed y Europe PMC, con citas hacia adelante y hacia atrás. Se incluyen 37 estudios. Próxima actualización: repetir la deep search y las consultas de PubMed y Europe PMC con fecha desde el 15 de diciembre de 2026. La estrategia está guardada como nota en el espacio de trabajo de Undermind.</li>
+<li><b>Unreleased (v2 in preparation).</b> The review, data, protocol and code are now in English, and the page has a new design; no extracted numbers changed. Screened in: Petersen et al., “Determinants of domain-specific cognitive impairment after stroke” (bioRxiv, November 2026), on claims (c) and (f); its Research Square posting was excluded as a duplicate. Certainty grades are unchanged until v2 is released. Full record in <a href="https://github.com/nielspac177/lnm-living-review/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</li>
+<li><b>v1, 15 December 2026.</b> Initial search in Undermind, PubMed and Europe PMC, with forward and backward citations. 37 studies included.</li>
 </ul>
-</div>
-</section>
+</div></section>
+</main>
 
-<footer class="band"><div class="w"><p class="note">Revisión preparada con Undermind, PubMed, Europe PMC y CrossRef. Los enlaces a los estudios usan el DOI. La sección «Nuestra opinión» es interpretación; el resto del documento resume lo publicado.</p><p class="note">Datos, protocolo e historial de versiones en <a href="https://github.com/nielspac177/lnm-living-review">GitHub</a>. Si encuentras un dato mal extraído, <a href="https://github.com/nielspac177/lnm-living-review/issues/new?template=correccion.md">abre una corrección</a>.</p></div></footer>
+<footer><div class="w">
+<p>Prepared with Undermind, PubMed, Europe PMC and CrossRef. Study links use the DOI. The “Our view” section is interpretation; the rest of the page summarizes published work.</p>
+<p>Data, protocol and version history on <a href="https://github.com/nielspac177/lnm-living-review">GitHub</a>. If you find a wrongly extracted value, <a href="https://github.com/nielspac177/lnm-living-review/issues/new?template=correction.md">open a correction</a>. Text, data and images: CC BY 4.0. Code: MIT.</p>
+</div></footer>
 
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 (async()=>{
-const P={C:'Crítica',D:'Defensa',I:'Intermedia',M:'Método nuevo'};
-const T={art:'Artículo',pre:'Preprint',car:'Carta/comentario'};
+const P={C:'Critique',D:'Defence',I:'Intermediate',M:'New method'};
+const T={art:'Article',pre:'Preprint',car:'Letter/comment'};
 const [S,CL]=await Promise.all(['data/studies.json','data/claims.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+': '+r.status);return r.json()})));
 const A={},AQ={},G={};CL.forEach(c=>{A[c.id]=c.label;AQ[c.id]=c.question;G[c.id]=[c.certainty_score,c.certainty,c.verdict]});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cls=s=>s.cl.split(',').map(x=>x.split(':'));
-document.getElementById('nInc').textContent=S.length;
-document.getElementById('n26').textContent=S.filter(s=>s.y===2026).length;
-const nt={art:0,pre:0,car:0};S.forEach(s=>nt[s.ty]++);
-document.getElementById('nT').textContent=`${S.filter(s=>s.y===2026).length} de 2026; ${nt.art} artículos revisados, ${nt.pre} preprints, ${nt.car} cartas o comentarios`;
+const isNew=s=>s.added!=='v1';
+const V1=S.filter(s=>!isNew(s)),NEW=S.filter(isNew);
+const $=id=>document.getElementById(id);
+$('nInc').textContent=V1.length;$('n26').textContent=V1.filter(s=>s.y===2026).length;
+$('nNew').textContent=NEW.length;$('nNew2').textContent=NEW.length;
+const nt={art:0,pre:0,car:0};V1.forEach(s=>nt[s.ty]++);
+$('nT').textContent=`${V1.filter(s=>s.y===2026).length} from 2026; ${nt.art} peer-reviewed articles, ${nt.pre} preprints, ${nt.car} letters or comments`;
 S.sort((a,b)=>(a.y*100+a.mo)-(b.y*100+b.mo));
-const M=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const lab=s=>s.au.startsWith('van den')?'van den Heuvel':s.au.split(/[ ,&]/)[0];
-const ch=s=>`<a class="chip ${s.p}" href="#r-${s.id}" data-id="${s.id}" title="${esc(s.au+' '+s.y+': '+s.ti)}">${esc(lab(s))}${s.y<2026?' '+String(s.y).slice(2):''}</a>`;
+const ch=s=>`<a class="chip ${s.p}${isNew(s)?' new':''}" href="#r-${s.id}" data-id="${s.id}" title="${esc(s.au+' '+s.y+': '+s.ti+(isNew(s)?' (screened in for '+s.added+')':''))}">${esc(lab(s))}${s.y<2026?' '+String(s.y).slice(2):''}</a>`;
 let tl=`<div class="pre" style="grid-column:1">${S.filter(s=>s.y<2026).map(ch).join('')}</div>`;
 for(let m=1;m<=12;m++)tl+=`<div class="col" style="grid-column:${m+1}">${S.filter(s=>s.y===2026&&s.mo===m).map(ch).join('')}</div>`;
 tl+=`<div class="m" style="grid-column:1">2015–25</div>`+M.map((x,i)=>`<div class="m" style="grid-column:${i+2}">${x}</div>`).join('');
-document.getElementById('tl').innerHTML=tl;
-document.getElementById('emap').innerHTML=Object.keys(A).map(k=>{const c={c:0,d:0,m:0,n:0};S.forEach(s=>cls(s).forEach(([a,d])=>{if(a===k)c[d]++}));const t=c.c+c.d+c.m+c.n||1;const g=G[k];
-return `<div class="erow"><div><h3>${esc(A[k])}</h3><div>${esc(AQ[k])}</div><button type="button" data-k="${k}">Ver los ${t} estudios en la tabla</button></div>
-<div><div class="bar" role="img" aria-label="${c.c} a favor de la crítica, ${c.d} de la defensa, ${c.m} mixtos, ${c.n} de método"><i class="bc" style="width:${c.c/t*100}%"></i><i class="bd" style="width:${c.d/t*100}%"></i><i class="bm" style="width:${c.m/t*100}%"></i><i class="bn" style="width:${c.n/t*100}%"></i></div><div class="barl">${c.c} crítica · ${c.d} defensa · ${c.m} mixto · ${c.n} método</div></div>
-<div class="grade g${g[0]}"><span class="dots" aria-hidden="true">${'●'.repeat(g[0])}${'○'.repeat(4-g[0])}</span><br>${esc(g[1])}</div><div>${esc(g[2])}</div></div>`}).join('');
-const fa=document.getElementById('fa');fa.innerHTML+=Object.keys(A).map(k=>`<option value="${k}">${esc(A[k])}</option>`).join('');
-const dl={c:'crítica',d:'defensa',m:'mixto',n:'método'};
-const row=s=>`<tr id="r-${s.id}"><td><div class="t"><a href="https://doi.org/${esc(s.doi)}">${esc(s.ti)}</a></div><div>${esc(s.au)}, ${s.y}. <i>${esc(s.ve)}</i> · ${esc(T[s.ty])}</div><small>doi:${esc(s.doi)}</small>${s.nv?`<div class="flag">${esc(s.nv)}</div>`:''}</td><td><span class="pill ${s.p}">${esc(P[s.p])}</span></td><td><b>${esc(s.q)}</b><br>${esc(s.dz)}</td><td>${esc(s.da)}</td><td>${esc(s.r)}</td><td>${cls(s).map(([a,d])=>`<span class="ac ${d}" title="${esc(AQ[a])}">(${a}) ${dl[d]}</span>`).join('')}</td><td>${s.src?'PDF leído':(s.nm?'Sin PDF (abstract)':'Sin PDF')}</td></tr>`;
-const tb=document.querySelector('#tb tbody'),fq=document.getElementById('fq'),fp=document.getElementById('fp'),ft=document.getElementById('ft');
-function draw(){const q=fq.value.trim().toLowerCase(),p=fp.value,a=fa.value,t=ft.value;
-const r=S.filter(s=>(!p||s.p===p)&&(!t||s.ty===t)&&(!a||cls(s).some(x=>x[0]===a))&&(!q||[s.au,s.ti,s.ve,s.q,s.dz,s.da,s.r,s.doi].join(' ').toLowerCase().includes(q)));
-tb.innerHTML=r.map(row).join('');document.getElementById('count').textContent=`Mostrando ${r.length} de ${S.length} estudios`;
-try{localStorage.setItem('lnm-f',JSON.stringify({q:fq.value,p,a,t}))}catch(e){}}
-function clear(){fq.value='';fp.value='';fa.value='';ft.value=''}
-try{const f=JSON.parse(localStorage.getItem('lnm-f')||'{}');fq.value=f.q||'';fp.value=f.p||'';fa.value=f.a||'';ft.value=f.t||''}catch(e){}
-[fq,fp,fa,ft].forEach(el=>el.addEventListener('input',draw));
-document.getElementById('fr').addEventListener('click',()=>{clear();draw()});
-document.getElementById('emap').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;clear();fa.value=b.dataset.k;draw();document.getElementById('tabla').scrollIntoView()});
-document.getElementById('tl').addEventListener('click',e=>{const a=e.target.closest('a.chip');if(!a)return;e.preventDefault();clear();draw();const r=document.getElementById('r-'+a.dataset.id);if(r){r.scrollIntoView();r.style.background='var(--soft)';setTimeout(()=>r.style.background='',1600)}});
+$('tl').innerHTML=tl;
+const incNew=$('incNew');
+function emap(){const pool=incNew.checked?S:V1;
+$('emap').innerHTML=Object.keys(A).map(k=>{const c={c:0,d:0,m:0,n:0};let nn=0;pool.forEach(s=>cls(s).forEach(([a,d])=>{if(a===k){c[d]++;if(isNew(s))nn++}}));const n=c.c+c.d+c.m+c.n,t=n||1;const g=G[k];
+return `<div class="erow"><div><h3>${esc(A[k])}</h3><div class="q">${esc(AQ[k])}</div><button type="button" data-k="${k}">Show the ${n} studies in the table</button></div>
+<div><div class="bar" role="img" aria-label="${c.c} favour the critique, ${c.d} the defence, ${c.m} mixed, ${c.n} method"><i class="bc" style="width:${c.c/t*100}%"></i><i class="bd" style="width:${c.d/t*100}%"></i><i class="bm" style="width:${c.m/t*100}%"></i><i class="bn" style="width:${c.n/t*100}%"></i></div><div class="barl">${c.c} critique · ${c.d} defence · ${c.m} mixed · ${c.n} method${nn?` · incl. ${nn} for v2`:''}</div></div>
+<div class="grade"><span class="dots" aria-hidden="true">${'●'.repeat(g[0])}${'○'.repeat(4-g[0])}</span><br>${esc(g[1])}</div><div class="verdict">${esc(g[2])}</div></div>`}).join('')}
+incNew.addEventListener('change',emap);emap();
+const fa=$('fa');fa.innerHTML+=Object.keys(A).map(k=>`<option value="${k}">${esc(A[k])}</option>`).join('');
+const dl={c:'critique',d:'defence',m:'mixed',n:'method'};
+const src=s=>s.src?'PDF read':(s.nm?'No PDF (abstract)':'No PDF');
+const row=s=>`<tr id="r-${s.id}"><td><div class="t"><a href="https://doi.org/${esc(s.doi)}">${esc(s.ti)}</a></div><div>${esc(s.au)}, ${s.y}. <i>${esc(s.ve)}</i> · ${esc(T[s.ty])}</div><small>doi:${esc(s.doi)}</small>${isNew(s)?` <span class="badge">${esc(s.added)}</span>`:''}${s.nv?`<div class="flag">${esc(s.nv)}</div>`:''}</td><td><span class="pill ${s.p}">${esc(P[s.p])}</span></td><td><b>${esc(s.q)}</b><br>${esc(s.dz)}</td><td>${esc(s.da)}</td><td>${esc(s.r)}</td><td>${cls(s).map(([a,d])=>`<span class="ac ${d}" title="${esc(AQ[a])}">(${a}) ${dl[d]}</span>`).join('')}</td><td>${src(s)}</td></tr>`;
+const tb=document.querySelector('#tb tbody'),fq=$('fq'),fp=$('fp'),ft=$('ft'),fv=$('fv');
+function draw(){const q=fq.value.trim().toLowerCase(),p=fp.value,a=fa.value,t=ft.value,v=fv.value;
+const r=S.filter(s=>(!p||s.p===p)&&(!t||s.ty===t)&&(!v||(v==='v1'?!isNew(s):isNew(s)))&&(!a||cls(s).some(x=>x[0]===a))&&(!q||[s.au,s.ti,s.ve,s.q,s.dz,s.da,s.r,s.doi].join(' ').toLowerCase().includes(q)));
+tb.innerHTML=r.map(row).join('');$('count').textContent=`Showing ${r.length} of ${S.length} studies (${V1.length} in v1, ${NEW.length} screened in for v2)`;
+try{localStorage.setItem('lnm-f-en',JSON.stringify({q:fq.value,p,a,t,v}))}catch(e){}}
+function clear(){fq.value='';fp.value='';fa.value='';ft.value='';fv.value=''}
+try{const f=JSON.parse(localStorage.getItem('lnm-f-en')||'{}');fq.value=f.q||'';fp.value=f.p||'';fa.value=f.a||'';ft.value=f.t||'';fv.value=f.v||''}catch(e){}
+[fq,fp,fa,ft,fv].forEach(el=>el.addEventListener('input',draw));
+$('fr').addEventListener('click',()=>{clear();draw()});
+$('emap').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;clear();fa.value=b.dataset.k;if(!incNew.checked)fv.value='v1';draw();$('studies').scrollIntoView()});
+$('tl').addEventListener('click',e=>{const a=e.target.closest('a.chip');if(!a)return;e.preventDefault();clear();draw();const r=$('r-'+a.dataset.id);if(r){r.scrollIntoView({block:'center'});r.style.background='rgba(255,180,84,.12)';setTimeout(()=>r.style.background='',1600)}});
 draw();
-})().catch(e=>{document.getElementById('count').textContent='No se pudieron cargar los datos ('+e.message+').'});
+})().catch(e=>{document.getElementById('count').textContent='Could not load the data ('+e.message+').'});
 </script>
 </body>
 </html>

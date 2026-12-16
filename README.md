@@ -1,27 +1,30 @@
-# Controversia LNM: revisión sistemática viva
+# The LNM controversy: a living systematic review
 
-¿El lesion network mapping mide redes de síntomas o la forma del conectoma? Esta es una revisión sistemática viva de la controversia metodológica, de 2015 a hoy.
+Does lesion network mapping measure symptom networks or the shape of the connectome? This is a living systematic review of the methodological controversy, from 2015 to today.
 
-- **Página:** https://nielspac177.github.io/lnm-living-review/
-- **Versión actual:** v1, 15 de diciembre de 2026, con 37 estudios. Ver [CHANGELOG.md](CHANGELOG.md).
-- **Protocolo:** [protocol/PROTOCOL.md](protocol/PROTOCOL.md). Sigue PRISMA 2020 y PRISMA-LSR.
+- **Page:** https://nielspac177.github.io/lnm-living-review/
+- **Current version:** v1, 15 December 2026, 37 studies. Version 2 is in preparation (1 new study screened in so far). See [CHANGELOG.md](CHANGELOG.md).
+- **Protocol:** [protocol/PROTOCOL.md](protocol/PROTOCOL.md). Follows PRISMA 2020 and PRISMA-LSR.
 
-## Cómo funciona
-1. **Cada lunes,** una GitHub Action busca en PubMed y Europe PMC y abre un Issue `cribado` con los candidatos nuevos. Nunca incluye un estudio por su cuenta.
-2. **El cribado se hace en un PR** que edita `data/screening.csv`. Los estudios incluidos se agregan a `data/studies.json`, una línea por estudio.
-3. **Cada PR se valida solo:** `scripts/validate.py` revisa la estructura, que cribado y estudios cuadren, y que cada DOI resuelva en CrossRef.
-4. **Cuando se cumple un criterio del protocolo,** se publica una versión: se crea un tag `vN`, se agrega su entrada al CHANGELOG y Zenodo asigna un DOI.
+## How it works
+1. **Every Monday,** a GitHub Action searches PubMed and Europe PMC and opens a `screening` Issue with new candidates. It never includes a study on its own.
+2. **Screening happens in a PR** that edits `data/screening.csv`. Included studies are added to `data/studies.json`, one line per study, with `added` set to the version they enter.
+3. **Every PR is validated automatically:** `scripts/validate.py` checks the structure, that screening and studies agree, and that every DOI resolves on CrossRef.
+4. **When a protocol criterion is met,** a version is released: a `vN` tag, a CHANGELOG entry, and a Zenodo DOI.
 
-## Datos
-| Archivo | Contenido |
+## Data
+| File | Contents |
 |---|---|
-| `data/studies.json` | Un registro por estudio incluido |
-| `data/claims.json` | Afirmaciones (a)–(g) con su certeza y veredicto |
-| `data/screening.csv` | Cada candidato evaluado, con la decisión y el motivo |
-| `data/searches.csv` | Cada búsqueda: fecha, fuente, consulta y número de resultados |
+| `data/studies.json` | One record per included study |
+| `data/claims.json` | Claims (a)–(g) with certainty and verdict |
+| `data/screening.csv` | Every candidate assessed, with decision and reason |
+| `data/searches.csv` | Every search: date, source, query and number of results |
 
-## Correcciones
-Si un número, una postura o una afirmación está mal extraída, [abre una corrección](../../issues/new?template=correccion.md). La sección «Nuestra opinión» de la página es interpretación; el resto resume lo publicado.
+## Corrections
+If a number, position or claim was extracted incorrectly, [open a correction](../../issues/new?template=correction.md). The "Our view" section of the page is interpretation; the rest summarizes published work.
 
-## Licencia
-Texto y datos: CC BY 4.0. Código: MIT. Ver [LICENSE.md](LICENSE.md).
+## Credits
+The brain render on the page was made with the General Neuroimage Viewer from the fs_LR 32k cortical surface and Lead-DBS-distributed atlases in MNI space. See `assets/README.md`.
+
+## Licence
+Text, data and images: CC BY 4.0. Code: MIT. See [LICENSE.md](LICENSE.md).
