@@ -54,12 +54,19 @@ nav.sec{display:flex;gap:1.3rem;margin-left:auto;overflow-x:auto;scrollbar-width
 nav.sec a{color:var(--ink2);text-decoration:none;font-size:.8rem;white-space:nowrap;padding-block:.6rem}
 nav.sec a:hover{color:var(--acc)}
 .live{display:inline-flex;align-items:center;gap:.45rem;font:500 .7rem var(--mono);color:var(--acc);border:1px solid rgba(180,83,9,.35);border-radius:99px;padding:.25rem .7rem;white-space:nowrap;background:#fff}
-.live i{width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 0 rgba(245,158,11,.55);animation:pulse 2.4s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--acc2);}
 .hero{position:relative;min-height:calc(100vh - 64px);display:flex;align-items:center}
 .hero .w{position:relative;padding-block:clamp(3rem,8vh,6rem) 3rem}
 .hero .copy{max-width:700px}
-.lead{font-size:clamp(1.02rem,1.35vw,1.16rem);color:var(--ink2);margin-top:1.4rem;background:rgba(255,255,255,.72);border-radius:12px}
+.lead{font-size:clamp(1.12rem,1.5vw,1.3rem);color:var(--ink);letter-spacing:-.01em;margin-top:1.4rem;background:rgba(255,255,255,.72);border-radius:12px}
+.verdicts{margin:1.6rem 0 0;display:grid;gap:.15rem;max-width:700px;background:rgba(255,255,255,.8);border-radius:14px}
+.verdicts .v{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:.75rem .2rem;align-items:baseline}
+.verdicts .v+.v{border-top:1px solid var(--line)}
+.verdicts dt{font:500 .74rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.verdicts dd{margin:0;color:var(--ink);font-size:1rem;line-height:1.5}
+.v.hi dt{color:var(--acc)}.v.mo dt{color:var(--ink2)}.v.lo dt{color:var(--dim)}
+.btn:active,.chip:active,.erow button:active{transform:scale(.97);transition:transform 100ms ease-out}
+@media (max-width:560px){.verdicts .v{grid-template-columns:1fr;gap:.2rem}}
 .figs{display:flex;flex-wrap:wrap;gap:2.4rem;margin:2rem 0 1.6rem}
 .figs b{display:block;font:300 clamp(2rem,3.4vw,2.8rem)/1 var(--body);letter-spacing:-.03em;color:var(--ink)}
 .figs span{font:400 .72rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
@@ -151,7 +158,7 @@ footer .w{display:grid;gap:.6rem}
 <body>
 <a class="skip" href="#map">Skip to content</a>
 <header class="top"><div class="w">
-<a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 22 16 9l8 13H8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="9" r="3" fill="currentColor"/><circle cx="8" cy="22" r="2.4" fill="currentColor"/><circle cx="24" cy="22" r="2.4" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="currentColor" opacity=".6"/></svg><span>LNM Living Review<small>Version 1 · since 2015</small></span></a>
+<a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 22 16 9l8 13H8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="9" r="3" fill="currentColor"/><circle cx="8" cy="22" r="2.4" fill="currentColor"/><circle cx="24" cy="22" r="2.4" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="currentColor" opacity=".6"/></svg><span>LNM Living Review<small>Version 1, since 2015</small></span></a>
 <nav class="sec" aria-label="Sections"><a href="#timeline">Timeline</a><a href="#map">Evidence map</a><a href="#studies">Studies</a><a href="#synthesis">Synthesis</a><a href="#opinion">Our view</a><a href="#methods">Methods</a><a href="#changes">Changelog</a></nav>
 <span class="live"><i></i>Living</span>
 </div></header>
@@ -160,30 +167,33 @@ footer .w{display:grid;gap:.6rem}
 <main>
 <div class="hero">
 <div class="w"><div class="copy">
-<p class="eyebrow">Living systematic review · version 1 · 2015 to December 2026</p>
+<p class="eyebrow">Living systematic review, 2015 to December 2026</p>
 <h1>Does lesion network mapping measure symptom networks, <em>or the shape of the connectome?</em></h1>
-<p class="lead">Conclusion as of December 2026: both sides are partly right, but they answer different questions. That average LNM maps inherit connectome degree and PC1 is well established, and both sides accept it. There is also reasonable evidence that controlled designs with label permutation do not produce systematic connectome-driven false positives. What remains unproven is that the resulting maps are specific to a symptom and predict clinical outcomes better than a generic connectome map.</p>
+<p class="lead">Both sides are partly right. They answer different questions, and the evidence is strong for one of them only.</p>
+<dl class="verdicts">
+<div class="v hi"><dt>Established</dt><dd>Average LNM maps carry connectome degree and PC1. Both groups now accept this.</dd></div>
+<div class="v mo"><dt>Likely</dt><dd>With same-cohort controls and label permutation, LNM does not produce systematic false positives driven by the connectome.</dd></div>
+<div class="v lo"><dt>Not shown</dt><dd>That a map is specific to one symptom, or predicts outcomes better than a generic connectome map.</dd></div>
+</dl>
 <div class="figs">
 <div><b id="nInc">37</b><span>studies in v1</span></div>
 <div><b id="n26">20</b><span>published in 2026</span></div>
 <div><b id="nNew">1</b><span>screened in for v2</span></div>
 <div><b>16 Dec 2026</b><span>last search</span></div>
 </div>
-<p class="status" id="status"><b>Status: active.</b> Version 1 was released on 15 December 2026. An automated search runs every week; candidates waiting for screening are in the <a href="https://github.com/nielspac177/lnm-living-review/issues?q=label%3Ascreening">Issues labelled “screening”</a>. Studies already screened in for version 2 are marked <span class="badge">v2</span>; they do not change the v1 certainty grades. Next version: when a criterion in the <a href="https://github.com/nielspac177/lnm-living-review/blob/main/protocol/PROTOCOL.md">protocol</a> is met, and no later than June 2027.</p>
+<p class="status" id="status"><b>Version 1, released 15 December 2026.</b> A search runs every week and new candidates wait in <a href="https://github.com/nielspac177/lnm-living-review/issues?q=label%3Ascreening">GitHub Issues</a>. Studies marked <span class="badge">v2</span> do not change the v1 grades. The next version comes when a <a href="https://github.com/nielspac177/lnm-living-review/blob/main/protocol/PROTOCOL.md">protocol</a> trigger is met, by June 2027 at the latest.</p>
 </div></div>
 <p class="credit">Background: inflated fs_LR cortex with a normative connectome degree map (positive z only), rendered with the General Neuroimage Viewer. It turns as you scroll. Illustrative only: it is the kind of map the critique says LNM inherits.</p>
 </div>
 
 <section id="timeline"><div class="w">
-<p class="eyebrow">01 · Timeline</p>
 <h2>The debate, month by month in 2026</h2>
 <div class="legend"><span><i class="k-C"></i>Critique</span><span><i class="k-D"></i>Defence</span><span><i class="k-I"></i>Intermediate</span><span><i class="k-M"></i>New method</span><span><i class="k-new"></i>Screened in for v2</span></div>
 <div class="scroll"><div class="tl" id="tl"></div></div>
-<p class="note">Each block is a study. The “2015–25” column groups the background work. Select a block to jump to its row in the table.</p>
+<p class="note">Each block is a study. The “2015-25” column groups the background work. Select a block to jump to its row in the table.</p>
 </div></section>
 
 <section id="map" class="alt"><div class="w">
-<p class="eyebrow">02 · Evidence map</p>
 <h2>Seven claims, with their certainty</h2>
 <p class="intro">Each bar counts the studies whose empirical or analytical evidence favours the critique (red), the defence (blue), is mixed (grey) or proposes a correction (amber). Certainty is our own GRADE-style judgement: high, moderate, low or very low. It considers design, peer review, consistency and whether a ground truth was used. It is not a vote count.</p>
 <label class="toggle"><input type="checkbox" id="incNew"> Include studies screened in for v2 in the bars (grades stay at v1)</label>
@@ -191,7 +201,6 @@ footer .w{display:grid;gap:.6rem}
 </div></section>
 
 <section id="studies"><div class="w">
-<p class="eyebrow">03 · Studies</p>
 <h2>Included studies</h2>
 <p class="intro">Every number was checked against the abstract or the PDF; the “Source” column says which. “No PDF” means only the abstract or, if there was none, only the metadata was read. All DOIs were verified on CrossRef.</p>
 <div class="filters">
@@ -213,27 +222,26 @@ footer .w{display:grid;gap:.6rem}
 </div></section>
 
 <section id="synthesis" class="alt"><div class="w">
-<p class="eyebrow">04 · Synthesis (v1)</p>
 <h2>What the evidence shows for each claim</h2>
 <div class="syn">
 <div class="card">
 <h3><span>(a)</span> The maps do carry connectome degree and PC1</h3>
-<p>This is the strongest point of the critique. Across 102 published maps, nine basic properties of the GSP1000 connectome explain on average 93% of the variance of LNM maps and 79% of sLNM maps. Some correlate almost completely with degree: schizophrenia, r = 0.97, and OCD, r = 0.96 (van den Heuvel 2026). With 2950 strokes, Petersen replicates the convergence under parametric inference: r = 0.58 with degree and r = 0.94 between cognitive domains. Treeratana finds |r| = 0.58–0.65 with PC1, and Zaugg &amp; Litvak confirm the bias toward the leading eigenvector. Siddiqi and colleagues accept the mathematical result if lesions are random and do not overlap. There are two caveats. Meng corrects the database (81 networks) and obtains a mean r with degree of 0.27, with 23 negatively correlated networks. And Edelman shows that convergence grows with lesion size, following a power law (R² 0.29–0.47).</p>
+<p>This is the strongest point of the critique. Across 102 published maps, nine basic properties of the GSP1000 connectome explain on average 93% of the variance of LNM maps and 79% of sLNM maps. Some correlate almost completely with degree: schizophrenia, r = 0.97, and OCD, r = 0.96 (van den Heuvel 2026). With 2950 strokes, Petersen replicates the convergence under parametric inference: r = 0.58 with degree and r = 0.94 between cognitive domains. Treeratana finds |r| = 0.58-0.65 with PC1, and Zaugg &amp; Litvak confirm the bias toward the leading eigenvector. Siddiqi and colleagues accept the mathematical result if lesions are random and do not overlap. There are two caveats. Meng corrects the database (81 networks) and obtains a mean r with degree of 0.27, with 23 negatively correlated networks. And Edelman shows that convergence grows with lesion size, following a power law (R² 0.29-0.47).</p>
 <p><b>High certainty</b> for sensitivity or average maps; <b>moderate</b> as to how much remains in controlled contrasts.</p>
 </div>
 <div class="card">
 <h3><span>(b)</span> Controlled designs show no systematic false positives</h3>
-<p>This is the question the <i>Brain</i> article answers. Wawrzyniak and colleagues use 4 cohorts with cases and controls from the same population (n = 49, 101, 200 and 47) and at least 4 million permutations. Bias maps barely agree across cohorts (mean R² 5.9%), the first 10 connectome PCs do not explain them systematically, and findings are not concentrated in high-bias areas. In the preprint, with 3 cohorts, R² between bias maps was 0.4–0.8%. One caveat the abstract does not show: in two cohorts the 10 PCs explained 32% and 37% of the bias map, and the connectomes were small (NKI with n = 50 and 65, HCP with n = 98), not GSP1000. Siddiqi (0 false positives at t > 10; 4.6% at t = 3), Petersen (label permutation gives distinct networks) and Cui (no region survives with mixed or synthetic lesions) point the same way. On the other side, van den Heuvel reports that 70 of 78 maps do not beat a random-lesion null, but that null does not use same-cohort controls.</p>
+<p>This is the question the <i>Brain</i> article answers. Wawrzyniak and colleagues use 4 cohorts with cases and controls from the same population (n = 49, 101, 200 and 47) and at least 4 million permutations. Bias maps barely agree across cohorts (mean R² 5.9%), the first 10 connectome PCs do not explain them systematically, and findings are not concentrated in high-bias areas. In the preprint, with 3 cohorts, R² between bias maps was 0.4-0.8%. One caveat the abstract does not show: in two cohorts the 10 PCs explained 32% and 37% of the bias map, and the connectomes were small (NKI with n = 50 and 65, HCP with n = 98), not GSP1000. Siddiqi (0 false positives at t > 10; 4.6% at t = 3), Petersen (label permutation gives distinct networks) and Cui (no region survives with mixed or synthetic lesions) point the same way. On the other side, van den Heuvel reports that 70 of 78 maps do not beat a random-lesion null, but that null does not use same-cohort controls.</p>
 <p><b>Moderate certainty</b> in favour of the defence, only for within-study inference with same-cohort controls.</p>
 </div>
 <div class="card">
 <h3><span>(c)</span> Specificity exists, but it is modest and design-dependent</h3>
-<p>For: median similarity is r = 0.44 between maps of the same symptom and r = 0.09 between different symptoms (Siddiqi, 1090 lesions). A k-NN classifier separates 3 of 4 disorders, though with accuracy of 0.58–0.61; schizophrenia stays at 0.51, p = 0.41 (Edelman, January). Separating general cognition g reduces the correlation between maps of different domains (Sozer, p = 0.003 for fLNM). Against: maps built with random-lesion nulls still correlate |r| ≈ 0.41–0.43 between unrelated conditions (van den Heuvel, September). rLNM leaves the repetition in place across 67 disorders (Libedinsky). And matching for lesion size removes the classification of aphasia (p from &lt;0.001 to 0.06) and OCD (from 0.005 to 0.42) (Edelman, October). Much of the disagreement is about which metric counts: global similarity between maps or significant local differences.</p>
+<p>For: median similarity is r = 0.44 between maps of the same symptom and r = 0.09 between different symptoms (Siddiqi, 1090 lesions). A k-NN classifier separates 3 of 4 disorders, though with accuracy of 0.58-0.61; schizophrenia stays at 0.51, p = 0.41 (Edelman, January). Separating general cognition g reduces the correlation between maps of different domains (Sozer, p = 0.003 for fLNM). Against: maps built with random-lesion nulls still correlate |r| ≈ 0.41-0.43 between unrelated conditions (van den Heuvel, September). rLNM leaves the repetition in place across 67 disorders (Libedinsky). And matching for lesion size removes the classification of aphasia (p from &lt;0.001 to 0.06) and OCD (from 0.005 to 0.42) (Edelman, October). Much of the disagreement is about which metric counts: global similarity between maps or significant local differences.</p>
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
 <h3><span>(d)</span> The connectome changes the result little, and that is not enough</h3>
-<p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85–0.99 unthresholded and r = 0.74–0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66–0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. Note: if all connectomes share a similar PC1, stability across them is exactly what the critique predicts.</p>
+<p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85-0.99 unthresholded and r = 0.74-0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66-0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. Note: if all connectomes share a similar PC1, stability across them is exactly what the critique predicts.</p>
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
@@ -243,12 +251,12 @@ footer .w{display:grid;gap:.6rem}
 </div>
 <div class="card">
 <h3><span>(f)</span> Clinical prediction is weak and often nonspecific</h3>
-<p>Treeratana (Boston TMS cohort, n = 25) finds that 20 of 22 maps of unrelated disorders predict TMS response as well as or better than the own map (|r| = 0.402). Migraine is the best predictor (|r| = 0.478). After controlling for PC1, the own map ranks among the best (|r| = 0.256). In stroke, indirect functional disconnection predicted little (R² 0.01–0.18; Salvalaggio, n = 132). Cohen reanalysed that cohort with the network damage score and obtained a mean R² of 0.27 vs 0.12, but with correlation rather than multivariate out-of-sample validation. More negative results: no prediction of survival in glioblastoma (Pini 2024, n = 99), connectomic measures do not beat spatial ones (Sperber 2025, n = 755; structural disconnection), and the association with depression does not replicate across cohorts (Ríos 2025). In favour: convergence between lesions, TMS and DBS with out-of-sample prediction (Siddiqi 2021) and added value at 12 months for language (Bowren 2022).</p>
+<p>Treeratana (Boston TMS cohort, n = 25) finds that 20 of 22 maps of unrelated disorders predict TMS response as well as or better than the own map (|r| = 0.402). Migraine is the best predictor (|r| = 0.478). After controlling for PC1, the own map ranks among the best (|r| = 0.256). In stroke, indirect functional disconnection predicted little (R² 0.01-0.18; Salvalaggio, n = 132). Cohen reanalysed that cohort with the network damage score and obtained a mean R² of 0.27 vs 0.12, but with correlation rather than multivariate out-of-sample validation. More negative results: no prediction of survival in glioblastoma (Pini 2024, n = 99), connectomic measures do not beat spatial ones (Sperber 2025, n = 755; structural disconnection), and the association with depression does not replicate across cohorts (Ríos 2025). In favour: convergence between lesions, TMS and DBS with out-of-sample prediction (Siddiqi 2021) and added value at 12 months for language (Bowren 2022).</p>
 <p><b>Low certainty.</b> <span class="badge">v2</span> Screened in since v1: in 3,034 strokes, infarct topography and LNM improved prediction in 6 of 7 cognitive outcomes with pooled cross-validation but in 3 of 7 with leave-one-cohort-out, with gains mostly from structural, not functional, LNM (Petersen, November).</p>
 </div>
 <div class="card">
 <h3><span>(g)</span> Many corrections proposed, none validated against an independent ground truth</h3>
-<p>The proposals are: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1–3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
+<p>The proposals are: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1-3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
 <p><b>Very low certainty</b> about which correction is right.</p>
 </div>
 <div class="card">
@@ -288,7 +296,6 @@ footer .w{display:grid;gap:.6rem}
 </div></section>
 
 <section id="methods"><div class="w">
-<p class="eyebrow">05 · Methods</p>
 <h2>How we searched and what we included</h2>
 <div class="two">
 <div>
@@ -297,7 +304,7 @@ footer .w{display:grid;gap:.6rem}
 <li><b>Undermind:</b> a dedicated deep search, “LNM validity controversy living systematic review”; 85 relevant papers. Plus three semantic searches in the library and corpus (from 2024) and forward citations from van den Heuvel 2026, Siddiqi 2026, Zalesky &amp; Cash 2026 and Wawrzyniak 2026: 143 records.</li>
 <li><b>PubMed:</b> <code>"lesion network mapping" AND (specificity OR validity OR "null model" OR connectome OR bias OR methodological)</code>, sorted by date; 40 records.</li>
 <li><b>Europe PMC</b> (indexes bioRxiv and medRxiv preprints): <code>"lesion network mapping" AND (van den Heuvel OR "null model" OR "principal component" OR specificity OR robust) AND PUB_YEAR:[2025 TO 2026]</code>; 15 records.</li>
-<li><b>Backward citations:</b> references of the seed papers for 2015–2022, including the letter exchanges in <i>Brain</i>.</li>
+<li><b>Backward citations:</b> references of the seed papers for 2015-2022, including the letter exchanges in <i>Brain</i>.</li>
 <li><b>Verification:</b> all DOIs resolved on the CrossRef API, and their title, first author and year matched.</li>
 <li><b>Since v1:</b> PubMed and Europe PMC run automatically every Monday from the date of the last logged search (<a href="https://github.com/nielspac177/lnm-living-review/blob/main/data/searches.csv">search log</a>).</li>
 </ul>
@@ -330,7 +337,6 @@ footer .w{display:grid;gap:.6rem}
 </div></section>
 
 <section id="changes" class="alt"><div class="w">
-<p class="eyebrow">06 · Changelog</p>
 <h2>Versions</h2>
 <ul class="log">
 <li><b>Unreleased (v2 in preparation).</b> The review, data, protocol and code are now in English, and the page has a new design; no extracted numbers changed. Screened in: Petersen et al., “Determinants of domain-specific cognitive impairment after stroke” (bioRxiv, November 2026), on claims (c) and (f); its Research Square posting was excluded as a duplicate. Certainty grades are unchanged until v2 is released. Full record in <a href="https://github.com/nielspac177/lnm-living-review/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</li>
@@ -366,7 +372,7 @@ const lab=s=>s.au.startsWith('van den')?'van den Heuvel':s.au.split(/[ ,&]/)[0];
 const ch=s=>`<a class="chip ${s.p}${isNew(s)?' new':''}" href="#r-${s.id}" data-id="${s.id}" title="${esc(s.au+' '+s.y+': '+s.ti+(isNew(s)?' (screened in for '+s.added+')':''))}">${esc(lab(s))}${s.y<2026?' '+String(s.y).slice(2):''}</a>`;
 let tl=`<div class="pre" style="grid-column:1">${S.filter(s=>s.y<2026).map(ch).join('')}</div>`;
 for(let m=1;m<=12;m++)tl+=`<div class="col" style="grid-column:${m+1}">${S.filter(s=>s.y===2026&&s.mo===m).map(ch).join('')}</div>`;
-tl+=`<div class="m" style="grid-column:1">2015–25</div>`+M.map((x,i)=>`<div class="m" style="grid-column:${i+2}">${x}</div>`).join('');
+tl+=`<div class="m" style="grid-column:1">2015-25</div>`+M.map((x,i)=>`<div class="m" style="grid-column:${i+2}">${x}</div>`).join('');
 $('tl').innerHTML=tl;
 const incNew=$('incNew');
 function emap(){const pool=incNew.checked?S:V1;
