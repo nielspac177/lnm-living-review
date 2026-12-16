@@ -5,6 +5,7 @@ Each version entry covers PRISMA-LSR items L2 (what changed in the methods), L3 
 ## Unreleased (v2 in preparation)
 - **Language (2026-12-16):** we translated the review, data, protocol and code into English. No extracted number changed.
 - **Wording (2026-12-16):** we rewrote the page text, the 38 study summaries and the 7 claim verdicts as plain sentences. A script compared every number in each field before and after; none changed.
+- **Math (2026-12-16):** new page section, "The math behind the argument", with six of our own derivations (lesion maps as weighted sums of connectome rows, degree and PC1 under averaging, case-control contrasts, what the degree null and rLNM remove, and connectome size and significance). It replaces the old technical note on ℓᵀC. `scripts/math_checks.py` checks every result on synthetic data (14 of 14 pass). No extracted data or certainty grade changed.
 - **Page (2026-12-16):** new white design. An inflated brain with a connectome degree map sits in the background, turns as you scroll and fades behind the data sections.
 - **Screened:** 2 records from the 2026-12-16 search, both the same study posted on bioRxiv and on Research Square.
   - Included: Petersen et al., "Determinants of domain-specific cognitive impairment after stroke" (bioRxiv, November 2026). We coded it intermediate, with mixed evidence on claims (c) and (f). Its sample overlaps with Pet26.

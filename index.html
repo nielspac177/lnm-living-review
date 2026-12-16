@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.getElementById('math'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
 <style>
 :root{color-scheme:light;--bg:#FFFFFF;--bg2:#F6F7FA;--ink:#0E1526;--ink2:#3A4458;--dim:#6A7389;--line:#E3E6ED;--line2:#CDD2DC;
 --acc:#B45309;--acc2:#F59E0B;--accbg:#FFF4E2;
@@ -127,6 +130,17 @@ tr{transition:background .6s}
 .syn{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1rem}
 .syn h3{margin-bottom:.7rem}.syn h3 span{font-family:var(--mono);color:var(--acc);margin-right:.3rem}
 .syn p{font-size:.92rem;color:var(--ink2)}.syn p b{color:var(--ink)}
+.mathsec .notation{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;max-width:860px;margin-bottom:1.6rem;color:var(--ink2);font-size:.95rem}
+.res{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:1.4rem 1.5rem;max-width:860px;margin-bottom:1rem}
+.res h3{margin-bottom:.8rem}.res h3 span{font-family:var(--mono);color:var(--acc);margin-right:.4rem}
+.res p{color:var(--ink2);font-size:.95rem}
+.res .moral{color:var(--ink);border-left:2px solid var(--acc);padding-left:.9rem;margin-top:1rem}
+.res details{margin:.6rem 0 .4rem;border-top:1px solid var(--line);padding-top:.6rem}
+.res summary{cursor:pointer;color:var(--acc);font-size:.88rem;list-style-position:outside}
+.res details p{margin-top:.7rem}
+.res .chk{font:400 .74rem var(--mono);color:var(--dim)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding-block:.2rem}
+.katex{font-size:1.04em}
 .op{background:linear-gradient(180deg,rgba(255,244,226,.94),rgba(255,255,255,.94))}
 .oplabel{display:inline-block;font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--acc);padding:.3rem .7rem;border-radius:99px;margin-bottom:1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem}
@@ -159,7 +173,7 @@ footer .w{display:grid;gap:.6rem}
 <a class="skip" href="#map">Skip to content</a>
 <header class="top"><div class="w">
 <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 22 16 9l8 13H8Z" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="9" r="3" fill="currentColor"/><circle cx="8" cy="22" r="2.4" fill="currentColor"/><circle cx="24" cy="22" r="2.4" fill="currentColor"/><circle cx="16" cy="18" r="1.6" fill="currentColor" opacity=".6"/></svg><span>LNM Living Review<small>Version 1, since 2015</small></span></a>
-<nav class="sec" aria-label="Sections"><a href="#timeline">Timeline</a><a href="#map">Evidence map</a><a href="#studies">Studies</a><a href="#synthesis">Synthesis</a><a href="#opinion">Our view</a><a href="#methods">Methods</a><a href="#changes">Changelog</a></nav>
+<nav class="sec" aria-label="Sections"><a href="#timeline">Timeline</a><a href="#map">Evidence map</a><a href="#studies">Studies</a><a href="#synthesis">Synthesis</a><a href="#math">Math</a><a href="#opinion">Our view</a><a href="#methods">Methods</a><a href="#changes">Changelog</a></nav>
 <span class="live"><i></i>Living</span>
 </div></header>
 
@@ -247,7 +261,7 @@ footer .w{display:grid;gap:.6rem}
 <div class="card">
 <h3><span>(e)</span> ℓᵀC reproduces unthresholded maps; the full inference is untested</h3>
 <p>Van den Heuvel validates their compression of the pipeline: against full Lead-DBS it gives r = 0.96 in 100 patient lesions and 100 synthetic ones, and replaces the t-statistic with the mean because variance across connections is homogeneous (r = 0.99). Zaugg finds r = 0.99 between parcels and voxels. Siddiqi objects that a 1000-parcel atlas was used instead of about 300,000 voxels, with retraced ROIs and average maps without the sensitivity, specificity and conjunction tests. Yeldesbay adds that the matrix formulation cannot threshold seed maps. No one has systematically compared the two forms at the level of thresholded maps with specificity contrasts.</p>
-<p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. The technical note below explains why.</p>
+<p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. Result 2 in <a href="#math">The math</a> explains why.</p>
 </div>
 <div class="card">
 <h3><span>(f)</span> Clinical prediction is weak and often nonspecific</h3>
@@ -259,11 +273,88 @@ footer .w{display:grid;gap:.6rem}
 <p>Ten corrections have been proposed: permuting symptom labels (Petersen), an anatomy-preserving lesion null with regression of the shared component (rLNM, Cui), regressing out PC1 (Treeratana), flattening the first 4 eigenvalues, which reduces bias from 0.23 to 0.12 (Zaugg), a node-strength-constrained null (Zalesky &amp; Cash), analytical nulls (Yeldesbay), classification on the gradient manifold (Edelman), isolating the causal core of the lesion (Edelman, “bystander”), separating g (Sozer) and Bayesian inference (Klingbeil). The critics reply that the nulls only replace C with C − mean(C), which keeps about 81% of the PC1-3 structure (van den Heuvel, September), and that rLNM is equivalent to M′ = (2Mₐ − M_b − M_c)/3 (Libedinsky). Yeldesbay shows that much of the disagreement reduces to the choice of null model.</p>
 <p><b>Very low certainty</b> about which correction is right.</p>
 </div>
-<div class="card">
-<h3>Technical note: why ℓᵀC almost works</h3>
-<p>For one subject, the correlation between the mean series of lesion L and voxel v is Σᵢ∈L sdᵢ·r(i,v) / (|L|·sd(mean_L)). That is, the spatial pattern of an individual map is linear in the mask, weighted by each voxel's standard deviation, up to a lesion-specific scalar. Because spatial correlation does not see that scalar, ℓᵀC reproduces the shape of the map well. Differences appear at four steps: Fisher z and the t-statistic across about 1000 subjects (nonlinear), thresholding and binarizing, weighting lesions of different size (the scalar changes) and using the average connectome instead of computing per subject. <span class="note">This is our own derivation, not taken from any included study.</span></p>
 </div>
+</div></section>
+
+<section id="math" class="mathsec"><div class="w">
+<h2>The math behind the argument</h2>
+<p class="intro">Why would maps of schizophrenia, OCD and migraine look alike? Most of the answer is linear algebra that fits on a page. Below are six results, each with a plain statement, a proof you can open, and what it means for the debate. They are our own derivations, written for this review and checked on synthetic data with <a href="https://github.com/nielspac177/lnm-living-review/blob/main/scripts/math_checks.py">scripts/math_checks.py</a> (14 of 14 checks pass). Where a result restates a published one, the study is named.</p>
+
+<div class="notation"><b>Notation.</b> A normative connectome has \(S\) subjects and \(n\) regions or voxels. For subject \(s\), region \(i\) has time series \(x_i(t)\) with standard deviation \(\sigma_i\), and \(C_s\) is the \(n \times n\) matrix of correlations \(r_s(i,v)\). We write \(\bar C\) for the average of the \(C_s\) over subjects. A lesion is a vector \(\ell\) of zeros and ones, with \(\ell_i = 1\) when region \(i\) is damaged, and \(m = \mathbf 1^\top \ell\) is its size. The degree (strictly, the strength) of region \(v\) is \(d_v = \sum_i \bar C_{iv}\), so \(d^\top = \mathbf 1^\top \bar C\).</div>
+
+<div class="res">
+<h3><span>1</span>For one subject, a lesion map is a weighted sum of rows</h3>
+<p>LNM averages the time series inside the lesion and correlates that seed with every voxel. Averaging is linear and correlation is not, so it is worth asking how much linearity survives. The answer is almost all of it:</p>
+\[ r_s(L,v) \;=\; \frac{\sum_{i \in L} \sigma_i \, r_s(i,v)}{m \, \sigma_L}, \]
+<p>where \(\sigma_L\) is the standard deviation of the seed series.</p>
+<details><summary>Proof</summary>
+<p>The seed is \(\bar x_L(t) = \frac{1}{m}\sum_{i\in L} x_i(t)\). Covariance is linear in each argument, so \(\operatorname{cov}(\bar x_L, x_v) = \frac{1}{m}\sum_{i \in L} \operatorname{cov}(x_i, x_v) = \frac{1}{m}\sum_{i\in L} \sigma_i \sigma_v\, r_s(i,v)\). A correlation is a covariance divided by both standard deviations, here \(\sigma_L \sigma_v\). The factor \(\sigma_v\) cancels and the formula follows. ∎</p>
+<p class="chk">Check R1: largest difference from computing the correlation directly, 4.7 × 10⁻¹⁶.</p>
+</details>
+<p class="moral">The map is the rows of \(C_s\) picked out by the lesion, weighted by each region's standard deviation, times one number, \(1/(m\sigma_L)\), that is the same for every voxel. Spatial correlation ignores that number. With z-scored time series (\(\sigma_i = 1\)) the shape of the map is exactly \(\ell^\top C_s\).</p>
 </div>
+
+<div class="res">
+<h3><span>2</span>Across subjects, \(\ell^\top \bar C\) is close to the full pipeline, but not equal to it</h3>
+<p>Van den Heuvel and colleagues replace the whole pipeline with \(\ell^\top \bar C\) and report r = 0.96 against full Lead-DBS output (Heu26b). Result 1 explains why that works so well. Four steps of the real pipeline are not linear in \(\ell\), and each is a place where the two can part ways.</p>
+<details><summary>The four nonlinear steps</summary>
+<p><b>Fisher z.</b> The map uses \(\operatorname{arctanh}(r)\). Since \(\operatorname{arctanh}(r) = r + r^3/3 + \dots\), the relative error of treating it as linear is about \(r^2/3\): 0.33% at r = 0.1, 0.97% at r = 0.17 and 3.1% at r = 0.3. Seed correlations are mostly in the small range, so this step costs little.</p>
+<p><b>The t statistic.</b> Dividing the mean z by its standard error across about 1000 subjects divides each voxel by a different number. If that spread is similar across voxels, the t map is close to the mean map times a constant.</p>
+<p><b>Thresholding and binarizing.</b> A cut-off is a step function, and nothing linear survives it. This is where \(\ell^\top \bar C\) has never been tested against the full pipeline.</p>
+<p><b>Combining lesions.</b> The scalar \(1/(m\sigma_L)\) from Result 1 differs between lesions, so a sum of lesion maps weights large and small lesions differently from \(\sum_k \ell_k^\top \bar C\).</p>
+<p class="chk">Check R2: with 40 synthetic subjects, Fisher z and a one-sample t map against \(\ell^\top \bar C\), spatial r = 0.93 outside the lesion.</p>
+</details>
+<p class="moral">For unthresholded maps the compression is a good model of the method. For thresholded maps with specificity contrasts it is an open question (claim e).</p>
+</div>
+
+<div class="res">
+<h3><span>3</span>Average enough lesions and you get degree, then PC1</h3>
+<p>Sensitivity maps and group maps add up many patients. Let \(w = \frac{1}{N}\sum_k \ell_k\) be the lesion density over \(N\) patients. By linearity the summed map is \(w^\top \bar C\). Three facts follow.</p>
+<p><b>(a) Even coverage gives degree.</b> If lesions hit every region equally often, \(w = c\,\mathbf 1\) for some number \(c\), and \(w^\top \bar C = c\, d^\top\). The map is the degree map, whatever the symptom.</p>
+<p><b>(b) Uneven coverage still leans on PC1.</b> Write \(\bar C = \sum_j \lambda_j u_j u_j^\top\) with \(\lambda_1 \ge \lambda_2 \ge \dots\). Then</p>
+\[ w^\top \bar C \;=\; \sum_j \lambda_j \,(w^\top u_j)\, u_j^\top . \]
+<p>Each eigenvector enters with weight \(\lambda_j (w^\top u_j)\). When \(\lambda_1\) is much larger than the rest, the first term wins for nearly every \(w\).</p>
+<p><b>(c) No lesion escapes PC1 when the connectome is nonnegative.</b> If every entry of \(\bar C\) is at least 0 and \(\bar C\) is irreducible, then \(w^\top u_1 > 0\) for every nonzero lesion density \(w\).</p>
+<details><summary>Proof of (c), and its limit</summary>
+<p>By the Perron-Frobenius theorem, a nonnegative irreducible matrix has an eigenvector for its largest eigenvalue whose entries are all positive; take that as \(u_1\). Since \(w\) has nonnegative entries and at least one positive one, \(w^\top u_1 = \sum_i w_i u_{1i}\) is a sum of nonnegative terms with at least one positive term. ∎</p>
+<p>The limit: real connectomes have negative correlations, especially after global signal regression, so the theorem holds only approximately. In our synthetic connectome 14% of entries were negative and PC1 was still 98% positive.</p>
+<p class="chk">Check R3: the average of 300 random lesion maps correlated r = 1.000 with degree and 0.997 with PC1. Single small lesions already had a median r of 0.94 with PC1 (in a connectome with a strong first mode).</p>
+</details>
+<p class="moral">This is the core of the critique (claim a), and it needs no data, only a connectome with a dominant first mode. It also explains why swapping one connectome for another changes the maps little (claim d): they all share that mode.</p>
+</div>
+
+<div class="res">
+<h3><span>4</span>A case-control contrast cancels degree, unless lesion load differs</h3>
+<p>With lesion densities \(w_+\) in cases and \(w_-\) in controls, the contrast map is \((w_+ - w_-)^\top \bar C\). Split the difference into its average and the rest: \(w_+ - w_- = \delta + \bar\Delta\,\mathbf 1\), where \(\bar\Delta = \frac{1}{n}\mathbf 1^\top (w_+ - w_-)\) is the difference in mean lesion load and \(\delta\) sums to zero. Then</p>
+\[ (w_+ - w_-)^\top \bar C \;=\; \delta^\top \bar C \;+\; \bar\Delta \, d^\top . \]
+<details><summary>Proof</summary>
+<p>Multiply out and use \(\mathbf 1^\top \bar C = d^\top\) from the notation. ∎</p>
+<p class="chk">Check R4: in a simulation where cases also hit 5 fixed regions, the contrast correlated |r| = 0.70 with degree when the cases' lesions were smaller than the controls', and 0.54 when the random lesion load was matched.</p>
+</details>
+<p class="moral">When cases and controls carry the same total lesion load, the degree term drops out exactly, which is the defence's point (claim b). When cases have larger or smaller lesions, degree comes back with a weight equal to the load difference. That is one possible mechanism for Edelman's finding that maps move toward degree as lesions grow, and that matching lesion size weakens the classification of aphasia (p from below 0.001 to 0.06) and OCD (0.005 to 0.42) (Ede26b, claim c). The \(\delta\) part can still load on PC1, which is why the matched contrast still correlated 0.54 with degree.</p>
+</div>
+
+<div class="res">
+<h3><span>5</span>What the proposed nulls remove</h3>
+<p><b>The degree null.</b> Read "C − mean(C)" as subtracting the mean row \(\bar c\) of \(\bar C\), the average seed map, from every row. For any lesion,</p>
+\[ \ell^\top \left(\bar C - \mathbf 1 \bar c^\top\right) \;=\; \ell^\top \bar C \;-\; m\, \bar c^\top , \]
+<p>because \(\ell^\top \mathbf 1 = m\). Every map moves along one fixed direction, \(\bar c\), and everything orthogonal to it passes through unchanged.</p>
+<p><b>rLNM.</b> Libedinsky and colleagues show that rLNM for three groups is \(M'_a = (2M_a - M_b - M_c)/3\) (Lib26), which equals \(M_a - \frac{1}{3}(M_a + M_b + M_c)\): the map minus the group mean. Suppose each map is a shared map \(s\) with its own weight plus a specific part, \(M_k = \alpha_k s + d_k\). Then</p>
+\[ M'_a \;=\; \frac{2\alpha_a - \alpha_b - \alpha_c}{3}\, s \;+\; \frac{2 d_a - d_b - d_c}{3}. \]
+<details><summary>Checks</summary>
+<p>The degree-null identity is one line of algebra. The rLNM expansion was verified symbolically in SymPy and numerically.</p>
+<p class="chk">Checks R5 and R5b: after the degree null, the part of the map orthogonal to \(\bar c\) was identical to the original, and the map correlated |r| = 0.90 with PC2. Both rLNM identities hold to machine precision.</p>
+</details>
+<p class="moral">The degree null removes one direction, not the low-dimensional structure. Once PC1 is gone, PC2 takes over. This fits van den Heuvel's finding that maps of unrelated conditions still correlate at |r| = 0.41 to 0.43 after the random and degree nulls (Heu26). rLNM removes the shared map only when its weight is the same in every group. If that weight grows with lesion size or count, as Results 3 and 4 suggest, repetition between disorders survives (claim g).</p>
+</div>
+
+<div class="res">
+<h3><span>6</span>Significance depends on how many connectome subjects you use</h3>
+<p>Each seed correlation is tested across the \(S\) connectome subjects with \(t = r\sqrt{(S-2)/(1-r^2)}\). Sperber and Dadashi pointed out what this does (Spe20): with 2000 subjects, r = 0.08 already gives p = 0.00034, while with 40 subjects, r = 0.30 gives p = 0.060.</p>
+<p class="moral">A fixed p threshold means a different effect size in every connectome. With GSP1000, a binarized map can include voxels whose correlation with the lesion is tiny.</p>
+</div>
+
+<p class="note">What the math does not settle: all six results describe what the method does to any input. None of them can tell whether what is left after degree and PC1 are removed is specific to a symptom. That takes ground truth, which is the subject of "What is needed" in <a href="#opinion">Our view</a>.</p>
 </div></section>
 
 <section class="op" id="opinion"><div class="w">
