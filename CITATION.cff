@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usas esta revisión, cítala así. Cada versión tiene su propio DOI en Zenodo."
+title: "Controversia LNM: revisión sistemática viva"
+type: dataset
+version: "1"
+date-released: "2026-12-15"
+authors:
+  - family-names: "Pacheco-Barrios"
+    given-names: "Niels"
+repository-code: "https://github.com/nielspac177/lnm-living-review"
+url: "https://nielspac177.github.io/lnm-living-review/"
+license: CC-BY-4.0
+keywords:
+  - lesion network mapping
+  - living systematic review
+  - normative connectome

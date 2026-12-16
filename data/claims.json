@@ -1,0 +1,58 @@
+[
+  {
+    "id": "a",
+    "label": "(a) Degree o PC1 del conectoma",
+    "question": "¿Los mapas de LNM reflejan el degree o la PC1 del conectoma?",
+    "certainty_score": 4,
+    "certainty": "Alta",
+    "verdict": "Sí, en los mapas de sensibilidad o promedio; menos en los contrastes controlados."
+  },
+  {
+    "id": "b",
+    "label": "(b) Falsos positivos en diseños controlados",
+    "question": "¿Ese sesgo produce falsos positivos en diseños controlados con permutaciones?",
+    "certainty_score": 3,
+    "certainty": "Moderada",
+    "verdict": "No hay falsos positivos sistemáticos con controles de la misma cohorte y permutación."
+  },
+  {
+    "id": "c",
+    "label": "(c) Especificidad entre síntomas y trastornos",
+    "question": "¿Hay especificidad entre síntomas y entre trastornos?",
+    "certainty_score": 2,
+    "certainty": "Baja",
+    "verdict": "Hay especificidad, pero modesta y dependiente del tamaño de lesión, de g y de la métrica."
+  },
+  {
+    "id": "d",
+    "label": "(d) Elección del conectoma",
+    "question": "¿La elección del conectoma (GSP1000, HCP, edad) cambia los resultados?",
+    "certainty_score": 2,
+    "certainty": "Baja",
+    "verdict": "Los resultados se mantienen entre conectomas, pero eso no prueba validez y faltan conectomas emparejados."
+  },
+  {
+    "id": "e",
+    "label": "(e) ℓᵀC equivale al pipeline",
+    "question": "¿La representación ℓᵀC de van den Heuvel equivale al pipeline canónico?",
+    "certainty_score": 3,
+    "certainty": "Moderada",
+    "verdict": "Equivale en mapas sin umbral (r = 0.96); no se ha demostrado para la inferencia completa."
+  },
+  {
+    "id": "f",
+    "label": "(f) Predicción de desenlaces y estimulación",
+    "question": "¿Los mapas predicen desenlaces o la respuesta a estimulación de forma específica?",
+    "certainty_score": 2,
+    "certainty": "Baja",
+    "verdict": "Débil y a veces inespecífica; mejora al controlar la PC1."
+  },
+  {
+    "id": "g",
+    "label": "(g) Correcciones propuestas",
+    "question": "¿Qué correcciones se proponen y funcionan?",
+    "certainty_score": 1,
+    "certainty": "Muy baja",
+    "verdict": "Muchas propuestas y ninguna validada contra una verdad independiente."
+  }
+]
