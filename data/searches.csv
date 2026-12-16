@@ -3,3 +3,5 @@ fecha,fuente,consulta,desde,hasta,resultados,nuevos
 2026-12-15,Undermind,búsquedas semánticas y de citas (ver protocol/PROTOCOL.md),2015-01-01,2026-12-15,143,
 2026-12-15,PubMed,"""lesion network mapping"" AND (specificity OR validity OR ""null model"" OR connectome OR bias OR methodological)",,2026-12-15,40,
 2026-12-15,Europe PMC,"""lesion network mapping"" AND (van den Heuvel OR ""null model"" OR ""principal component"" OR specificity OR robust) AND PUB_YEAR:[2025 TO 2026]",2025-01-01,2026-12-15,15,
+2026-12-16,PubMed,"""lesion network mapping"" AND (specificity OR validity OR ""null model"" OR connectome OR bias OR methodological)",2026-12-15,2026-12-16,0,0
+2026-12-16,Europe PMC,"""lesion network mapping"" AND (van den Heuvel OR ""null model"" OR ""principal component"" OR specificity OR robust)",2026-12-15,2026-12-16,0,0
