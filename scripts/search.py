@@ -79,6 +79,16 @@ def europepmc(since, until):
     return out
 
 
+DOI_RE = re.compile(r"^10\.\d{4,9}/\S+$")
+
+
+def md(text):
+    """Escape external text for the Issue body: no markdown, links or @mentions."""
+    text = re.sub(r"<[^>]*>", "", str(text))  # PubMed titles may carry HTML tags
+    text = re.sub(r"([\\`*_{}\[\]()#+!|<>~])", r"\\\1", text)
+    return text.replace("@", "@​")
+
+
 def norm_title(t):
     return re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
 
@@ -135,9 +145,13 @@ def main():
                  "Para cada uno: decide **incluido** o **excluido** (con motivo) en "
                  "`data/screening.csv` mediante un PR.", ""]
         for h in new:
-            doi = f" · [{h['doi']}](https://doi.org/{h['doi']})" if h["doi"] else " · sin DOI"
-            lines.append(f"- [ ] **{h['title']}** — {h['first_author']} · {h['venue']} · "
-                         f"{h['date']} · {h['source']} {h['id']}{doi}")
+            if DOI_RE.match(h["doi"]):
+                url = "https://doi.org/" + urllib.parse.quote(h["doi"], safe="/")
+                doi = f" · [{md(h['doi'])}]({url})"
+            else:
+                doi = " · sin DOI válido"
+            lines.append(f"- [ ] **{md(h['title'])}** — {md(h['first_author'])} · {md(h['venue'])} · "
+                         f"{md(h['date'])} · {md(h['source'])} `{h['id']}`{doi}")
         out.write_text("\n".join(lines) + "\n")
     elif out.exists():
         out.unlink()
