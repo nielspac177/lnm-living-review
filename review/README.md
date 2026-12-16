@@ -20,5 +20,5 @@ repo). It was given a 150-word summary of Pet26c, not the full text, and asked o
 questions. Position I (probability 0.58), claim (c) mixed (0.79), claim (f) mixed (0.88): all agree
 with the consensus. On claim (d) Jev answered "not addressed" (0.68; mixed 0.17). Pet26c compares a
 functional (GSP1000) with a structural (dTOR985) connectome, which is a change of modality, not a
-swap between connectomes of the same kind. Whether that counts as evidence on (d) needs the human
-check; until then the consensus stays d:m and the disagreement is flagged.
+swap between connectomes of the same kind. On 16 December 2026 the reviewer accepted Jev's
+reading and recoded (d) as not addressed, so the consensus is now position I, claims (c) and (f) mixed.
