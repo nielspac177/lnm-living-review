@@ -14,3 +14,11 @@ Every LLM decision and extracted number is a first pass and needs a check by two
 
 Petersen et al. 2026 (Pet26c): screeners agreed on 5 of 5 inclusion questions. On claim (c) one coded
 mixed and one coded defence; the consensus is mixed, because the functional LNM results lean the other way.
+
+Third coder, Jev (TypeSafe System One, model jev-1.14.0, 16 December 2026; script kept outside this
+repo). It was given a 150-word summary of Pet26c, not the full text, and asked only the coding
+questions. Position I (probability 0.58), claim (c) mixed (0.79), claim (f) mixed (0.88): all agree
+with the consensus. On claim (d) Jev answered "not addressed" (0.68; mixed 0.17). Pet26c compares a
+functional (GSP1000) with a structural (dTOR985) connectome, which is a change of modality, not a
+swap between connectomes of the same kind. Whether that counts as evidence on (d) needs the human
+check; until then the consensus stays d:m and the disagreement is flagged.

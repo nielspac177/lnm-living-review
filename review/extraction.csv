@@ -2,3 +2,4 @@ key,screener,q1_normative_connectome,q2_tests_validity,q3_review_or_press,q4_sin
 Pet26c,S1,1,1,0,0,1,1,I,"c:m,d:m,f:m",N,N (citation cluster only),Y (inferred)
 Pet26c,S2,1,1,0,0,1,1,I,"c:d,d:m,f:m",N,N (citation cluster only),Y (inferred)
 Pet26c,consensus,1,1,0,0,1,1,I,"c:m,d:m,f:m",N,N,Y (inferred)
+Pet26c,Jev (jev-1.14.0; coding only),,,,,,,I (p=0.58),"c:m (0.79),d:n (0.68),f:m (0.88)",,,
