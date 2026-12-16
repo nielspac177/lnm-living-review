@@ -169,7 +169,7 @@ footer .w{display:grid;gap:.6rem}
 <div class="w"><div class="copy">
 <p class="eyebrow">Living systematic review, 2015 to December 2026</p>
 <h1>Does lesion network mapping measure symptom networks, <em>or the shape of the connectome?</em></h1>
-<p class="lead">Both sides are partly right. They answer different questions, and the evidence is strong for one of them only.</p>
+<p class="lead">The critics and the defenders mostly answer different questions, and after 37 studies only the first has a firm answer.</p>
 <dl class="verdicts">
 <div class="v hi"><dt>Established</dt><dd>Average LNM maps carry connectome degree and PC1. Both groups now accept this.</dd></div>
 <div class="v mo"><dt>Likely</dt><dd>With same-cohort controls and label permutation, LNM does not produce systematic false positives driven by the connectome.</dd></div>
@@ -183,7 +183,7 @@ footer .w{display:grid;gap:.6rem}
 </div>
 <p class="status" id="status"><b>Version 1, released 15 December 2026.</b> A search runs every week and new candidates wait in <a href="https://github.com/nielspac177/lnm-living-review/issues?q=label%3Ascreening">GitHub Issues</a>. Studies marked <span class="badge">v2</span> do not change the v1 grades. The next version comes when a <a href="https://github.com/nielspac177/lnm-living-review/blob/main/protocol/PROTOCOL.md">protocol</a> trigger is met, by June 2027 at the latest.</p>
 </div></div>
-<p class="credit">Background: inflated fs_LR cortex with a normative connectome degree map (positive z only), rendered with the General Neuroimage Viewer. It turns as you scroll. Illustrative only: it is the kind of map the critique says LNM inherits.</p>
+<p class="credit">Background: inflated fs_LR cortex with a normative connectome degree map (positive z only), rendered with the General Neuroimage Viewer. It turns as you scroll. It is an illustration of the kind of map the critique says LNM inherits, not a result.</p>
 </div>
 
 <section id="timeline"><div class="w">
@@ -195,7 +195,7 @@ footer .w{display:grid;gap:.6rem}
 
 <section id="map" class="alt"><div class="w">
 <h2>Seven claims, with their certainty</h2>
-<p class="intro">Each bar counts the studies whose empirical or analytical evidence favours the critique (red), the defence (blue), is mixed (grey) or proposes a correction (amber). Certainty is our own GRADE-style judgement: high, moderate, low or very low. It considers design, peer review, consistency and whether a ground truth was used. It is not a vote count.</p>
+<p class="intro">Each bar counts the studies whose empirical or analytical evidence favours the critique (red), the defence (blue), is mixed (grey) or proposes a correction (amber). Certainty is our own GRADE-style judgement: high, moderate, low or very low. It considers design, peer review, consistency and whether a ground truth was used, so it can disagree with the bar.</p>
 <label class="toggle"><input type="checkbox" id="incNew"> Include studies screened in for v2 in the bars (grades stay at v1)</label>
 <div class="emap" id="emap"></div>
 </div></section>
@@ -240,12 +240,12 @@ footer .w{display:grid;gap:.6rem}
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
-<h3><span>(d)</span> The connectome changes the result little, and that is not enough</h3>
+<h3><span>(d)</span> Swapping connectomes changes the maps little; matched connectomes are untested</h3>
 <p>In mania, maps from 5 connectome configurations (HCP 3T with 937 and 155 subjects, HCP 7T, MPI-Leipzig) correlate r = 0.85-0.99 unthresholded and r = 0.74-0.81 with FWE correction (Cotovio 2022). Van den Heuvel finds that randomizing connectome connections leaves maps similar to the original (r = 0.66-0.94). The title of the Wawrzyniak preprint says “connectome-independent”, but the study does not swap one connectome for another in the same cohort. No study in the controversy compares an age- or disease-matched connectome, for example one of older adults for stroke, with GSP1000. Note: if all connectomes share a similar PC1, stability across them is exactly what the critique predicts.</p>
 <p><b>Low certainty.</b></p>
 </div>
 <div class="card">
-<h3><span>(e)</span> ℓᵀC reproduces unthresholded maps, not the full inference</h3>
+<h3><span>(e)</span> ℓᵀC reproduces unthresholded maps; the full inference is untested</h3>
 <p>Van den Heuvel validates their compression of the pipeline: against full Lead-DBS it gives r = 0.96 in 100 patient lesions and 100 synthetic ones, and replaces the t-statistic with the mean because variance across connections is homogeneous (r = 0.99). Zaugg finds r = 0.99 between parcels and voxels. Siddiqi objects that a 1000-parcel atlas was used instead of about 300,000 voxels, with retraced ROIs and average maps without the sensitivity, specificity and conjunction tests. Yeldesbay adds that the matrix formulation cannot threshold seed maps. No one has systematically compared the two forms at the level of thresholded maps with specificity contrasts.</p>
 <p><b>Moderate certainty</b> for unthresholded maps; <b>not shown</b> for the full inferential pipeline. A technical note follows below.</p>
 </div>
@@ -273,11 +273,11 @@ footer .w{display:grid;gap:.6rem}
 <div>
 <h3>What it says</h3>
 <ol>
-<li><b>The mathematical observation is correct and no one disputes it any more.</b> Averaging rows of a low-dimensional connectome converges to degree when lesions are many, large or scattered. Siddiqi and colleagues accept it, and Zaugg and Edelman quantify it.</li>
+<li><b>The mathematical observation is correct, and nobody disputes it now.</b> Averaging rows of a low-dimensional connectome converges to degree when lesions are many, large or scattered. Siddiqi and colleagues accept it, and Zaugg and Edelman quantify it.</li>
 <li><b>The strong version of the critique, that LNM cannot identify networks, is not supported in controlled designs.</b> The peer-reviewed <i>Brain</i> article and the analyses by Siddiqi and Petersen show that permutation inference with same-cohort controls does not produce connectome-driven false positives. Meng's corrections also weaken van den Heuvel's similarity estimate.</li>
 <li><b>The weak version of the critique does hold.</b> Many published maps (sensitivity only, coordinate-based, or sLNM without PC1 control) share a large connectome component. Their predictive value can be nonspecific (Treeratana), and lesion size pushes them toward degree (Edelman).</li>
 <li><b>The <i>Brain</i> article answers question (b), not (c) or (f).</b> It shows the method does not produce connectome-driven false positives within a study. It does not show that the resulting map is symptom-specific or clinically useful.</li>
-<li><b>On whether van den Heuvel misread the method:</b> partly, yes. They omitted the specificity contrasts, used retraced inputs in an atlas, and their database has errors (Meng). But their compressed pipeline reproduces the unthresholded maps of the full pipeline (r = 0.96), so the mechanism they describe does operate at that stage.</li>
+<li><b>Van den Heuvel misread the method in part.</b> They omitted the specificity contrasts, used retraced inputs in an atlas, and their database has errors (Meng). But their compressed pipeline reproduces the unthresholded maps of the full pipeline (r = 0.96), so the mechanism they describe does operate at that stage.</li>
 </ol>
 <p class="note">On authorship: John Rolston and Michael Fox are authors of Siddiqi 2026. Wawrzyniak, Klingbeil, Saur and Stockert are authors of both bias papers and the Bayesian depression study.</p>
 </div>
@@ -285,7 +285,7 @@ footer .w{display:grid;gap:.6rem}
 <h3>What is needed to establish reliability</h3>
 <ol>
 <li><b>Validation against objective, non-behavioural outcomes.</b> Do the regions of an LNM map show remote atrophy or secondary degeneration on longitudinal MRI, hypometabolism on FDG-PET (diaschisis), or changes in the patient's own connectivity? And do they predict this better than a matched degree or PC1 map?</li>
-<li><b>Causal, prospective ground truth.</b> Randomized, blinded TMS trials comparing a target chosen by symptom-specific LNM with a control target matched for degree or PC1. Add intracranial stimulation-evoked responses (SEEG). Retrospective convergence is not enough.</li>
+<li><b>Causal, prospective ground truth.</b> Randomized, blinded TMS trials comparing a target chosen by symptom-specific LNM with a control target matched for degree or PC1. Add intracranial stimulation-evoked responses (SEEG). Retrospective convergence across lesions, TMS and DBS cannot test cause.</li>
 <li><b>Mandatory negative controls in every paper:</b> report the map against degree, PC1, maps of unrelated symptoms and a lesion-size-matched null, as Treeratana did.</li>
 <li><b>Replication across connectomes and cohorts with prespecified tests:</b> the same lesions in GSP1000, HCP and an age-matched connectome, and the patient's own connectivity when available.</li>
 <li><b>Simulations with realistic lesions</b> (vascular territories, volume distributions like ATLAS) and ground-truth networks. 4 mm spheres underestimate the effect of size.</li>
